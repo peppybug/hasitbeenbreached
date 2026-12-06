@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-19",
+  "updated": "2026-12-06",
   "note": "Records are written by hand from public sources. Each breach links to the source it is based on. Numbers are the figures given in that source.",
   "companies": [
     {
@@ -6670,6 +6670,38 @@
       "domains": [
         "steampowered.com",
         "steamcommunity.com"
+      ]
+    },
+    {
+      "name": "1Password",
+      "aliases": [
+        "AgileBits"
+      ],
+      "website": "1password.com",
+      "breaches": [
+        {
+          "title": "2026 breach of backend systems",
+          "date": "2026-11",
+          "status": "confirmed",
+          "timing_unclear": true,
+          "affected": "A subset of customers; 1Password did not give a number",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Account identifiers and sign-in times",
+            "Invitation and account recovery link tokens (some users)",
+            "Public keys and other non-secret account data"
+          ],
+          "description": "In November 2026 an attacker used an employee’s corporate GitHub account to get into 1Password’s source code and build systems, and pushed code to its backend that copied account information of some customers. 1Password said vaults and their contents were never accessed, it doesn’t store account passwords or Secret Keys, and the copied tokens can’t open an account on their own. It rotated its credentials, made recovery codes longer and finished notifying affected customers on 1 December.",
+          "source_name": "1Password",
+          "source_url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "statement": {
+            "title": "Update on a security incident involving 1Password’s backend systems",
+            "url": "https://1password.com/blog/update-on-nov-2026-security-incident"
+          },
+          "disclosed": "2026-11",
+          "outcomes": []
+        }
       ]
     }
   ]
