@@ -91,3 +91,18 @@ footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size
 .kofi-btn{background:var(--pink);color:var(--ink)}
 .kofi-btn:hover:not(:disabled){background:#FF99C4;color:var(--ink)}
 .kofi-btn .cup{width:20px;height:20px}
+
+/* changelog */
+.log{margin-top:28px}
+section.log-month{margin:0 0 36px;padding:0;border-top:0}
+.log-month>h2{font-size:1.15rem;color:var(--muted);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.log-entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:0 0 14px}
+.log-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:6px;font-size:.92rem;color:var(--muted)}
+.log-tag{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid transparent}
+.log-tag.db{background:var(--accent-soft);color:var(--accent-dark)}
+.log-tag.new{background:var(--pink-soft);color:#A3245C}
+.log-tag.imp{background:#E6F4EA;color:var(--ok)}
+.log-tag.fix{background:#F1F1F4;color:var(--ink);border-color:var(--line)}
+.log-entry h3{font-size:1.2rem;margin:0 0 8px}
+.log-entry ul{margin:0;padding-left:1.2em}
+.log-entry li{margin:4px 0}

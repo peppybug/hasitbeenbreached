@@ -1,0 +1,105 @@
+{
+  "_help": "Newest first. tag is one of: Database, New, Improved, Fixed. Run python3 tools/build_pages.py after editing.",
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "tag": "New",
+      "title": "Changelog page",
+      "items": [
+        "This page: every update to the site and the database, with its date."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Database",
+      "title": "350 companies",
+      "items": [
+        "Added 110 companies, taking the database from 240 to 350.",
+        "New regulator cases from the US Federal Trade Commission, the US Securities and Exchange Commission, and data protection authorities in Ireland, France, Italy and Singapore, including ChoicePoint, Flagstar Bank, Bank of Ireland, Dedalus Biologie and OpenAI’s €15 million fine.",
+        "Well-known names such as Sony Pictures, Myspace, Tesla, Ferrari, Cisco, Nvidia, Boeing, Verizon, Deloitte, Shell, Estée Lauder, Mastercard, Shopify, Kaiser Permanente, McDonald’s and Domino’s.",
+        "Supply-chain breaches at CircleCI, Codecov, Heroku, Salesloft Drift, Welltok and Evolve Bank.",
+        "More companies outside the US, including Telstra, Singtel, Singapore Airlines, Bell Canada, Iberia, Endesa, Auchan, Boulanger and Casio.",
+        "Card PINs now count as high-risk data."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Database",
+      "title": "Car insurers, health care and luxury brands",
+      "items": [
+        "Added 38 companies, taking the database from 202 to 240.",
+        "Eight car insurers that settled with New York over attacks on their online quote tools, plus National General and Allstate.",
+        "US health care breaches settled with the US health department, such as Lehigh Valley Health Network and Ambry Genetics.",
+        "Luxury and consumer brands including Kering (Gucci), Dior, Louis Vuitton, Chanel, Pandora, Co-op, Dell and Air India."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Database",
+      "title": "1Password",
+      "items": [
+        "Added 1Password’s November 2026 backend incident."
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "tag": "New",
+      "title": "Browser extension for Chrome",
+      "items": [
+        "The toolbar icon lights up when you visit the website of a company with breaches on record, coloured by how sensitive the exposed data was.",
+        "Click it to see the record, or search any company from the popup.",
+        "Sites are checked on your own device. Your browsing is never sent anywhere.",
+        "Companies with more than one website, like Valve and Steam, are now matched on all of them, on the site too."
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "tag": "Database",
+      "title": "Valve Corporation",
+      "items": [
+        "Added Valve (Steam): the 2011 forum and database breach and the 2015 caching error."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "tag": "Database",
+      "title": "200 companies",
+      "items": [
+        "Grew the database from 100 to 200 companies over the day, with sources from regulators, courts, settlements, securities filings and company statements.",
+        "More kinds of exposed data are now coloured by risk, such as bank details and health information."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "tag": "New",
+      "title": "A page for every company",
+      "items": [
+        "Every company now has its own page, so you can share a link to its breach history.",
+        "New All companies page, listing everything in the database from A to Z.",
+        "A Request a company link for companies that aren’t in the database yet."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "tag": "Fixed",
+      "title": "Fixes from testers",
+      "items": [
+        "The company list stays still when you hover over it.",
+        "The home page now explains what a data breach is.",
+        "Clearer wording for records based on news reports rather than official sources.",
+        "Tidier layout for the time-to-disclose label and the risk table."
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "tag": "New",
+      "title": "Launch",
+      "items": [
+        "Has it been Breached? went live at hasitbeenbreached.com.",
+        "Search a company to see its data breaches on public record: when they happened, how many people were affected, what was exposed and what happened next.",
+        "Each record shows a track record summary, the company’s official statement where there is one, and links to its source.",
+        "No account, no ads and no tracking. Fonts are hosted on the site itself, so no third party sees visitors."
+      ]
+    }
+  ]
+}
