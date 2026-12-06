@@ -20,7 +20,7 @@ FTC = "US Federal Trade Commission"
 DPC = "Data Protection Commission (Ireland)"
 
 new = [
- co("ChoicePoint", "choicepoint.com", ["ChoicePoint Inc", "LexisNexis Risk Solutions"],
+ co("ChoicePoint", "choicepoint.com", ["ChoicePoint Inc"],
   title="Records sold to identity thieves posing as businesses", date="2004", timing_unclear=True,
   affected="More than 163,000 people",
   categories=["Names", "Social Security numbers", "Credit reports and financial records"],
