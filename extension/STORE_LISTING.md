@@ -31,7 +31,7 @@ PRIVATE BY DESIGN
 The site you're on is checked against our company list on your own device. Your browsing history is never sent to us or anyone else. No account, no tracking, no ads. Once a day the extension downloads the public company list from hasitbeenbreached.com, and that's the only network request it makes.
 
 GOOD TO KNOW
-The database is written by hand from public sources and is still growing (over 200 companies). No result never means a company has never had a breach. Records are not a security rating and not legal, financial or security advice.
+The database is written by hand from public sources and is still growing (350 companies). No result never means a company has never had a breach. Records are not a security rating and not legal, financial or security advice.
 
 Missing a company? Request it at contact@hasitbeenbreached.com.
 
