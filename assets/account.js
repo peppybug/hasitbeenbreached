@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var M = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
   var H = window.HIB || {}, c = null, user = null;
-  var DATA = [], BY = {}, WATCH = [], ready = false, tableOk = true;
+  var DATA = [], BY = {}, WATCH = [], ready = false, tableOk = true, ALERTS = null;
 
   // ---------- the same helpers the search page uses ----------
   function slug(s) { return String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -337,19 +337,48 @@
     try {
       var results = await Promise.all([
         fetch("data/breaches.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); }),
-        c.from("watchlist").select("company_slug, added_at")
+        c.from("watchlist").select("company_slug, added_at"),
+        c.rpc("my_email_alerts").then(function (r) { return r; }, function () { return { error: true }; })
       ]);
+      ALERTS = results[2] && !results[2].error ? results[2].data !== false : null;
       DATA = results[0].companies; DATA.forEach(function (co) { BY[slug(co.name)] = co; });
       var w = results[1];
       if (w.error) { if (missingTable(w.error)) { tableOk = false; $("#setup-warn").hidden = false; } else throw w.error; }
       WATCH = (w.data || []).map(function (r) { return { slug: r.company_slug, added: r.added_at }; });
     } catch (e) { return fail("We couldn’t load your watchlist. Check your connection and refresh the page."); }
 
-    wireTabs(); wireAdd(); wireSettings();
+    wireTabs(); wireAdd(); wireSettings(); wireAlerts();
     render();
     $("#dash-wait").hidden = true; $("#dash").hidden = false; ready = true;
     if (hadLink && !linkErr) toast("Your email is confirmed. Welcome!");
     if (addSlug && BY[addSlug]) await add(addSlug);
+  }
+
+  // ---------- breach alert emails ----------
+  // Hidden when alerts aren't set up in the database yet (ALERTS is null).
+  function showAlerts() {
+    var email = user && user.email ? user.email : "your email address";
+    $$("[data-alerts-switch]").forEach(function (b) { b.setAttribute("aria-checked", ALERTS ? "true" : "false"); });
+    $$("[data-alerts-note]").forEach(function (n) {
+      n.textContent = ALERTS ? "We’ll email " + email + " when a company on your watchlist has a new breach."
+                             : "Off. Turn on to get an email when a company on your watchlist has a new breach.";
+    });
+  }
+  function wireAlerts() {
+    if (ALERTS === null) return;
+    $$("[data-alerts]").forEach(function (e) { e.hidden = false; });
+    showAlerts();
+    var saving = false;
+    $$("[data-alerts-switch]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        if (saving) return;
+        saving = true; var was = ALERTS; ALERTS = !was; showAlerts();
+        var r = await c.rpc("set_email_alerts", { p_on: ALERTS });
+        saving = false;
+        if (r.error) { ALERTS = was; showAlerts(); toast("We couldn’t change your alert setting. Please try again."); return; }
+        toast(ALERTS ? "Breach alerts are on" : "Breach alerts are off");
+      });
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

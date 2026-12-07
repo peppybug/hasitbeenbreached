@@ -157,3 +157,24 @@
  .nav-account span:last-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* breach alert switch */
+.alerts-bar{display:flex;align-items:center;gap:14px;margin:0 0 28px;padding:14px 16px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.alerts-ic{flex:none;width:40px;height:40px;border-radius:10px;background:#FFF1DC;display:grid;place-items:center}
+.alerts-ic svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.alerts-txt{flex:1;min-width:0}
+.alerts-title{margin:0;font-weight:600}
+.alerts-note{margin:2px 0 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.card-switch{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.card-switch .card-note{margin-bottom:0;overflow-wrap:anywhere}
+.switch{flex:none;position:relative;width:48px;height:28px;border:0;border-radius:99px;background:var(--line-strong);cursor:pointer;transition:background .15s}
+.switch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-checked=true]{background:var(--accent)}
+.switch[aria-checked=true] .knob{transform:translateX(20px)}
+.switch:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* unsubscribe page */
+.unsub{max-width:560px;margin:24px auto 40px;padding:28px}
+.unsub h1{font-size:clamp(1.6rem,4vw,2rem);margin:0 0 10px}
+.unsub h1:focus{outline:none}
+.unsub .card-note{margin-bottom:22px}

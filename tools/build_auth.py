@@ -8,7 +8,7 @@ import json, math, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COUNT = len(json.loads((ROOT / "data" / "breaches.json").read_text(encoding="utf-8"))["companies"])
-V = "3"  # bump to refresh cached auth.css / auth.js
+V = "4"  # bump to refresh cached auth.css / auth.js
 
 # ---------- the illustration: flat characters keeping watch (shield, magnifier blob, yellow friend, padlock) ----------
 INK, BLUE, PINK, YELLOW, WHITE = "#14172B", "#105BFF", "#FF80B5", "#FFC83D", "#FFFFFF"
@@ -290,6 +290,12 @@ ACCOUNT = '''<!DOCTYPE html>
     <div class="stat"><dt>Most recent breach</dt><dd data-stat="latest" class="small">None</dd><p data-sub="latest">among your companies</p></div>
    </dl>
 
+   <div class="alerts-bar" data-alerts hidden>
+    <span class="alerts-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+    <div class="alerts-txt"><p class="alerts-title" id="alerts-t1">Breach alerts</p><p class="alerts-note" data-alerts-note>We’ll email you when a company on your watchlist has a new breach.</p></div>
+    <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="alerts-t1" data-alerts-switch><span class="knob" aria-hidden="true"></span></button>
+   </div>
+
    <form class="add" id="add-form" novalidate autocomplete="off">
     <label for="add-q">Add a company you use</label>
     <div class="add-row">
@@ -349,6 +355,13 @@ ACCOUNT = '''<!DOCTYPE html>
     </form>
    </div>
 
+   <div class="card" data-alerts hidden>
+    <div class="card-switch">
+     <div><h2 id="alerts-t2">Breach alerts</h2><p class="card-note" data-alerts-note>We’ll email you when a company on your watchlist has a new breach.</p></div>
+     <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="alerts-t2" data-alerts-switch><span class="knob" aria-hidden="true"></span></button>
+    </div>
+   </div>
+
    <div class="card">
     <h2>Sign out</h2>
     <p class="card-note">Signing out everywhere also signs you out on your other phones and computers.</p>
@@ -392,3 +405,28 @@ def _slug(name):
 quick = "".join('<button type="button" class="chip" data-add="%s">+ %s</button>' % (_slug(n), n) for n in QUICK)
 (ROOT / "account.html").write_text(ACCOUNT.format(v=V, updated=UPDATED_TEXT, empty_art=EMPTY_ART, quick=quick), encoding="utf-8")
 print("built account.html")
+
+# The page the "Turn off breach alerts" link in alert emails opens. It works without signing in.
+UNSUB_MAIN = '''<main id="main" class="dash"><div class="wrap">
+ <div class="unsub card" id="unsub">
+  <h1 data-u-title>Turn off breach alerts?</h1>
+  <p class="card-note" data-u-note>You won’t get emails when a company on your watchlist has a new breach. Your account and watchlist stay as they are.</p>
+  <div class="btn-row" data-u-actions>
+   <button class="btn" type="button" id="unsub-btn"><span class="btn-label">Turn off alerts</span><span class="spin" aria-hidden="true"></span></button>
+   <a class="btn ghost" href="account.html">Go to your account</a>
+  </div>
+ </div>
+</div></main>'''
+head, rest = ACCOUNT.split('<main id="main"', 1)
+foot = rest.split('</main>', 1)[1]
+unsub = (head + UNSUB_MAIN + foot)
+unsub = unsub.replace('<title>Your account – Has it been Breached?</title>', '<title>Breach alerts – Has it been Breached?</title>')
+unsub = unsub.replace('''<script src="assets/vendor/supabase.js" defer></script>
+<script src="assets/sb.js?v={v}" defer></script>
+<script src="assets/account.js?v={v}" defer></script>''', '''<script src="assets/sb.js?v={v}" defer></script>
+<script src="assets/unsubscribe.js?v={v}" defer></script>
+<script src="assets/account-nav.js?v=1" defer></script>''')
+unsub = unsub.replace('''<a class="nav-account" href="account.html" aria-current="page"><span class="av" aria-hidden="true" data-initial>?</span><span>Your account</span></a>''', '<a class="nav-account" href="login.html">Sign in</a>')
+unsub = unsub.replace('<body class="dash-page">', '<body class="dash-page unsub-page">')
+(ROOT / "unsubscribe.html").write_text(unsub.format(v=V), encoding="utf-8")
+print("built unsubscribe.html")

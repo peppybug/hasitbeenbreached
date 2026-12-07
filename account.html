@@ -15,10 +15,10 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=9">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 <script src="assets/vendor/supabase.js" defer></script>
-<script src="assets/sb.js?v=3" defer></script>
-<script src="assets/account.js?v=3" defer></script>
+<script src="assets/sb.js?v=4" defer></script>
+<script src="assets/account.js?v=4" defer></script>
 </head>
 <body class="dash-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,12 @@
     <div class="stat stat-high"><dt>High-risk data exposed</dt><dd data-stat="high">0</dd><p data-sub="high">companies</p></div>
     <div class="stat"><dt>Most recent breach</dt><dd data-stat="latest" class="small">None</dd><p data-sub="latest">among your companies</p></div>
    </dl>
+
+   <div class="alerts-bar" data-alerts hidden>
+    <span class="alerts-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+    <div class="alerts-txt"><p class="alerts-title" id="alerts-t1">Breach alerts</p><p class="alerts-note" data-alerts-note>We’ll email you when a company on your watchlist has a new breach.</p></div>
+    <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="alerts-t1" data-alerts-switch><span class="knob" aria-hidden="true"></span></button>
+   </div>
 
    <form class="add" id="add-form" novalidate autocomplete="off">
     <label for="add-q">Add a company you use</label>
@@ -123,6 +129,13 @@
      </div>
      <button class="btn ghost" type="submit"><span class="btn-label">Save password</span><span class="spin" aria-hidden="true"></span></button>
     </form>
+   </div>
+
+   <div class="card" data-alerts hidden>
+    <div class="card-switch">
+     <div><h2 id="alerts-t2">Breach alerts</h2><p class="card-note" data-alerts-note>We’ll email you when a company on your watchlist has a new breach.</p></div>
+     <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="alerts-t2" data-alerts-switch><span class="knob" aria-hidden="true"></span></button>
+    </div>
    </div>
 
    <div class="card">
