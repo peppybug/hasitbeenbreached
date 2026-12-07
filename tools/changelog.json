@@ -2,6 +2,19 @@
   "_help": "Newest first. tag is one of: Database, New, Improved, Fixed. Run python3 tools/build_pages.py after editing.",
   "entries": [
     {
+      "date": "2026-12-07",
+      "tag": "Database",
+      "title": "500 companies",
+      "items": [
+        "Added 150 companies, taking the database from 350 to 500.",
+        "Software supply chain attacks such as SolarWinds, MOVEit (Progress Software), Kaseya, Accellion and the ASUS Live Update backdoor.",
+        "Shops, restaurants and hotels such as Amazon, Macy’s, Zappos, IHG, Omni Hotels, Uniqlo and Saks Fifth Avenue.",
+        "US hospitals and health insurers, many with penalties from the US Department of Health and Human Services, including NewYork-Presbyterian, MD Anderson, Fresenius and BlueCross BlueShield of Tennessee.",
+        "Companies in the UK, Canada, Europe and Asia, including Tesco Bank, Royal Mail, Norsk Hydro, Maersk, SingHealth, KB Kookmin Card, Loblaw and Domino’s India.",
+        "Where a company never gave a total, the record says so, and figures that come only from hackers or researchers are labelled as such."
+      ]
+    },
+    {
       "date": "2026-12-06",
       "tag": "New",
       "title": "Changelog page",

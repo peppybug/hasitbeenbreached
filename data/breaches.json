@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "note": "Records are written by hand from public sources. Each breach links to the source it is based on. Numbers are the figures given in that source.",
   "companies": [
     {
@@ -11026,6 +11026,4398 @@
           },
           "disclosed": "2025-05",
           "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "SolarWinds",
+      "aliases": [
+        "SolarWinds Orion",
+        "Sunburst"
+      ],
+      "website": "solarwinds.com",
+      "breaches": [
+        {
+          "title": "2020 tampered Orion software update",
+          "date": "2020-03",
+          "affected": "About 18,000 customers installed the tampered update",
+          "categories": [
+            "Hidden backdoor in a software update",
+            "Access to customer networks, emails and attachments"
+          ],
+          "description": "Russian state hackers slipped a backdoor into updates of SolarWinds’ Orion network software, which customers installed from March 2020. About 18,000 organisations got the tampered update and the hackers went on to break into a smaller number of them, including US government agencies and tech companies. It came to light in December 2020.",
+          "source_name": "US Securities and Exchange Commission",
+          "source_url": "https://www.sec.gov/news/press-release/2023-227",
+          "disclosed": "2020-12",
+          "outcomes": [
+            {
+              "kind": "investigation",
+              "text": "The SEC charged SolarWinds and its security chief with misleading investors about its security.",
+              "year": 2023
+            },
+            {
+              "kind": "court",
+              "text": "A federal judge threw out most of the SEC’s claims, and the SEC later dropped the rest of the case.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Progress Software",
+      "aliases": [
+        "MOVEit",
+        "MOVEit Transfer"
+      ],
+      "website": "progress.com",
+      "breaches": [
+        {
+          "title": "2023 mass theft through the MOVEit file transfer tool",
+          "date": "2023-05",
+          "affected": "Thousands of organisations and tens of millions of people; Progress gave no total",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Bank account details",
+            "Health information",
+            "Driver’s license numbers",
+            "Other files sent through MOVEit"
+          ],
+          "description": "In late May 2023 the Cl0p ransomware gang used an unknown flaw in MOVEit Transfer, a file sharing tool made by Progress Software, to steal files from the organisations that used it. Victims included governments, banks, airlines, universities and payroll companies, and researchers counted more than 2,700 organisations and over 90 million people affected. Progress released fixes within days.",
+          "source_name": "Progress Software",
+          "source_url": "https://www.progress.com/security/moveit-transfer-and-moveit-cloud-vulnerability",
+          "statement": {
+            "title": "MOVEit Transfer and MOVEit Cloud Vulnerability",
+            "url": "https://www.progress.com/security/moveit-transfer-and-moveit-cloud-vulnerability"
+          },
+          "disclosed": "2023-05",
+          "outcomes": [
+            {
+              "kind": "investigation",
+              "text": "The US Securities and Exchange Commission closed its inquiry without taking action, Progress said.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "name": "Kaseya",
+      "aliases": [
+        "Kaseya VSA"
+      ],
+      "website": "kaseya.com",
+      "breaches": [
+        {
+          "title": "2021 REvil ransomware attack through Kaseya VSA",
+          "date": "2021-07",
+          "affected": "About 60 IT providers and up to 1,500 of their business customers",
+          "categories": [
+            "Encrypted business systems",
+            "Remote management login access"
+          ],
+          "description": "On 2 July 2021 the REvil ransomware gang used a flaw in Kaseya VSA, software that IT providers use to manage their clients’ computers, to push ransomware to those clients. Kaseya said about 60 providers and up to 1,500 businesses were hit, including a Swedish supermarket chain that had to close hundreds of stores. Kaseya got a decryption key three weeks later.",
+          "source_name": "US Department of Justice",
+          "source_url": "https://www.justice.gov/usao-ndtx/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme",
+          "disclosed": "2021-07",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "A Ukrainian REvil member behind the attack was sentenced to 13 years and 7 months in prison in the US.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Accellion",
+      "aliases": [
+        "Kiteworks",
+        "Accellion FTA"
+      ],
+      "website": "accellion.com",
+      "breaches": [
+        {
+          "title": "2020 theft through the Accellion file transfer appliance",
+          "date": "2020-12",
+          "affected": "About 100 organisations using the old FTA product; tens of millions of people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Bank account details",
+            "Health information",
+            "Other shared files"
+          ],
+          "description": "From December 2020 criminals linked to the Cl0p gang used flaws in Accellion FTA, a 20-year-old file sharing appliance, to steal files from about 100 of its customers, including Kroger, Shell, the law firm Jones Day, universities and the Reserve Bank of New Zealand. Many victims were then sent extortion demands. Accellion, now Kiteworks, retired the product.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/accellion-reaches-81-million-settlement-over-fta-data-breach/",
+          "disclosed": "2020-12",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Accellion agreed to pay $8.1 million to settle a class action over the attacks.",
+              "year": 2022
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Mimecast",
+      "aliases": [],
+      "website": "mimecast.com",
+      "breaches": [
+        {
+          "title": "2020 theft of an email security certificate",
+          "date": "2020-12",
+          "affected": "About 3,600 customers used the affected certificate",
+          "categories": [
+            "Certificate key used to connect to Microsoft 365",
+            "Encrypted customer login details"
+          ],
+          "description": "The same Russian hackers behind the SolarWinds attack stole a certificate that Mimecast, an email security company, used to connect to customers’ Microsoft 365 accounts. Mimecast said about 3,600 customers used it and a small number were targeted, and that encrypted service account logins and some source code were also taken.",
+          "source_name": "US Securities and Exchange Commission",
+          "source_url": "https://www.sec.gov/newsroom/press-releases/2024-174",
+          "disclosed": "2021-01",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "Mimecast paid a $990,000 penalty to the SEC for playing down the attack to investors.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Ubiquiti",
+      "aliases": [
+        "Ubiquiti Networks",
+        "UniFi"
+      ],
+      "website": "ui.com",
+      "breaches": [
+        {
+          "title": "2020 data theft and extortion by an employee",
+          "date": "2020-12",
+          "affected": "Ubiquiti gave no total; customers were told to reset passwords",
+          "categories": [
+            "Confidential company data",
+            "Login access to cloud systems"
+          ],
+          "description": "In December 2020 a senior Ubiquiti developer used his work access to copy gigabytes of confidential files, then posed as an anonymous hacker and demanded 50 bitcoin for their return. When Ubiquiti refused, he leaked some of the data and planted false news stories about the breach. Ubiquiti told customers to change their passwords.",
+          "source_name": "US Attorney’s Office, Southern District of New York",
+          "source_url": "https://www.justice.gov/usao-sdny/pr/former-employee-technology-company-sentenced-six-years-prison-stealing-confidential-data",
+          "disclosed": "2021-01",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "The former employee was sentenced to six years in prison.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Kronos",
+      "aliases": [
+        "UKG",
+        "Ultimate Kronos Group",
+        "Kronos Private Cloud"
+      ],
+      "website": "ukg.com",
+      "breaches": [
+        {
+          "title": "2021 ransomware attack on a payroll and timesheet service",
+          "date": "2021-12",
+          "affected": "Employees of thousands of employers; UKG gave no total",
+          "categories": [
+            "Names",
+            "Salary and timesheet information",
+            "Some Social Security numbers"
+          ],
+          "description": "On 11 December 2021 ransomware took down Kronos Private Cloud, which many employers, hospitals and cities used for timesheets and payroll. It was out for weeks, so many employers paid staff by hand and some got pay wrong. UKG, the owner, said some employee data was taken.",
+          "source_name": "SHRM",
+          "source_url": "https://www.shrm.org/topics-tools/news/technology/ukg-hack-disrupts-scheduling-payroll-thousands-employers",
+          "disclosed": "2021-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Rackspace",
+      "aliases": [
+        "Rackspace Technology"
+      ],
+      "website": "rackspace.com",
+      "breaches": [
+        {
+          "title": "2022 ransomware attack on hosted email",
+          "date": "2022-12",
+          "affected": "Hosted Exchange customers; mailboxes of 27 customers were accessed",
+          "categories": [
+            "Emails and attachments",
+            "Email service outage"
+          ],
+          "description": "On 2 December 2022 the Play ransomware gang broke into Rackspace’s Hosted Exchange email service through an unpatched flaw, taking email offline for thousands of small businesses. Rackspace said the attackers reached the mailboxes of 27 customers, and it shut the service down for good rather than restore it.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2023/01/06/rackspace-ransomware-data-exchange/",
+          "disclosed": "2022-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Fortinet",
+      "aliases": [],
+      "website": "fortinet.com",
+      "breaches": [
+        {
+          "title": "2024 theft from a company file storage drive",
+          "date": "2024-09",
+          "affected": "Fewer than 0.3% of Fortinet’s customers",
+          "categories": [
+            "Customer business information"
+          ],
+          "description": "In September 2024 someone got into a file storage drive that Fortinet, a security company, kept with a cloud provider, and downloaded a limited number of files with data on fewer than 0.3% of its customers. Fortinet said it saw no malicious activity against customers and contacted those affected.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2024/09/13/fortinet-confirms-customer-data-breach/",
+          "disclosed": "2024-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Cognizant",
+      "aliases": [],
+      "website": "cognizant.com",
+      "breaches": [
+        {
+          "title": "2020 Maze ransomware attack",
+          "date": "2020-04",
+          "affected": "Some current and former employees; Cognizant gave no total",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Tax identification numbers",
+            "Driver’s license numbers",
+            "Passport numbers",
+            "Bank account details"
+          ],
+          "description": "In April 2020 the Maze ransomware gang hit Cognizant, one of the largest IT services companies, disrupting work for clients. Cognizant later told employees that personal data, including Social Security numbers and bank details, had been taken, and put the cost of the attack at $50 to $70 million.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/cognizant-says-data-was-stolen-april-ransomware-attack/",
+          "disclosed": "2020-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Infosys McCamish Systems",
+      "aliases": [
+        "Infosys McCamish",
+        "Infosys"
+      ],
+      "website": "infosysmccamish.com",
+      "breaches": [
+        {
+          "title": "2023 LockBit attack on an insurance and banking service provider",
+          "date": "2023-11",
+          "affected": "About 6.08 million people, including about 57,000 Bank of America customers",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Bank account details",
+            "Payment card numbers",
+            "Medical information",
+            "Dates of birth"
+          ],
+          "description": "In November 2023 the LockBit ransomware gang got into Infosys McCamish Systems, which runs insurance and deferred compensation accounts for companies such as Bank of America. It later notified about 6.08 million people that their personal data had been taken.",
+          "source_name": "Security Affairs",
+          "source_url": "https://securityaffairs.com/165015/data-breach/infosys-mccamish-systems-data-breach-lockbit.html",
+          "disclosed": "2024-02",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Infosys agreed to pay $17.5 million to settle class actions over the attack.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "CDK Global",
+      "aliases": [
+        "CDK"
+      ],
+      "website": "cdkglobal.com",
+      "breaches": [
+        {
+          "title": "2024 ransomware attack on car dealer software",
+          "date": "2024-06",
+          "affected": "About 15,000 car dealerships; CDK gave no total for customers",
+          "categories": [
+            "Car dealership systems outage",
+            "Customer home addresses and car purchase details"
+          ],
+          "description": "On 18 and 19 June 2024 ransomware hit CDK Global, whose software runs sales, financing and repairs at about 15,000 car dealerships in North America. Dealers went back to paper for about two weeks, and several large dealer groups said customer data may have been exposed.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/cdk-global-cyberattack-impacts-thousands-of-us-car-dealerships/",
+          "disclosed": "2024-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "ASUS",
+      "aliases": [
+        "Asus",
+        "ASUS Live Update"
+      ],
+      "website": "asus.com",
+      "breaches": [
+        {
+          "title": "2018 tampered ASUS Live Update tool",
+          "date": "2018-06",
+          "affected": "ASUS gave no total; Kaspersky estimated over a million computers got the tampered update, and about 600 were targeted",
+          "categories": [
+            "Hidden backdoor in a software update"
+          ],
+          "description": "Between June and November 2018 hackers got into ASUS’s update servers and pushed a backdoored version of its Live Update tool, signed with ASUS’s own certificate. Kaspersky estimated it reached over a million computers, but it only activated on about 600 chosen machines. ASUS fixed the tool and released a checker in March 2019.",
+          "source_name": "ASUS",
+          "source_url": "https://www.asus.com/news/hqfgvuyz6uyayje1/",
+          "statement": {
+            "title": "ASUS response to the recent media reports regarding ASUS Live Update tool attack by APT groups",
+            "url": "https://www.asus.com/news/hqfgvuyz6uyayje1/"
+          },
+          "disclosed": "2019-03",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "CCleaner",
+      "aliases": [
+        "Piriform",
+        "Avast"
+      ],
+      "website": "ccleaner.com",
+      "breaches": [
+        {
+          "title": "2017 tampered CCleaner download",
+          "date": "2017-08",
+          "affected": "About 2.27 million computers got the tampered version",
+          "categories": [
+            "Hidden backdoor in a software update",
+            "Computer and network details"
+          ],
+          "description": "For a month from August 2017 the official download of CCleaner, a popular PC clean-up tool owned by Avast, carried hidden malware after hackers broke into its maker Piriform. About 2.27 million people installed it, and the attackers sent a second stage only to about 40 computers at tech companies.",
+          "source_name": "Avast",
+          "source_url": "https://blog.avast.com/update-to-the-ccleaner-5.33.6162-security-incident",
+          "statement": {
+            "title": "Update to the CCleaner 5.33.6162 security incident",
+            "url": "https://blog.avast.com/update-to-the-ccleaner-5.33.6162-security-incident"
+          },
+          "disclosed": "2017-09",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Garmin",
+      "aliases": [
+        "Garmin Connect"
+      ],
+      "website": "garmin.com",
+      "breaches": [
+        {
+          "title": "2020 WastedLocker ransomware outage",
+          "date": "2020-07",
+          "affected": "Garmin Connect users worldwide; Garmin said no customer data was accessed",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 23 July 2020 ransomware encrypted Garmin’s systems, taking its Garmin Connect fitness app, call centres and flight planning services for pilots offline for several days. Garmin said it had no sign that customer data, payment details or fitness data was accessed or stolen.",
+          "source_name": "Garmin",
+          "source_url": "https://www.garmin.com/en-US/newsroom/press-release/uncategorized/2020-garmin-issues-statement-on-recent-outage/",
+          "statement": {
+            "title": "Garmin issues statement on recent outage",
+            "url": "https://www.garmin.com/en-US/newsroom/press-release/uncategorized/2020-garmin-issues-statement-on-recent-outage/"
+          },
+          "disclosed": "2020-07",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Exactis",
+      "aliases": [],
+      "website": "exactis.com",
+      "breaches": [
+        {
+          "title": "2018 marketing database left open online",
+          "date": "2018-06",
+          "timing_unclear": true,
+          "affected": "About 340 million records: about 230 million on consumers and 110 million on businesses",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Email addresses",
+            "Household details such as children, interests and habits"
+          ],
+          "description": "In June 2018 a security researcher found that Exactis, a small marketing data company in Florida, had left a database with about 340 million records open on the internet without a password. It held detailed profiles of US adults and businesses, though no card or Social Security numbers. Exactis then secured it.",
+          "source_name": "Wired",
+          "source_url": "https://www.wired.com/story/exactis-database-leak-340-million-records/",
+          "disclosed": "2018-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Gravy Analytics",
+      "aliases": [
+        "Unacast",
+        "Venntel"
+      ],
+      "website": "gravyanalytics.com",
+      "breaches": [
+        {
+          "title": "2025 theft of phone location data",
+          "date": "2025-01",
+          "affected": "Location data from millions of phones; no total given",
+          "categories": [
+            "Precise phone location history",
+            "Advertising IDs",
+            "Apps used"
+          ],
+          "description": "In January 2025 hackers got into Gravy Analytics, a location data broker owned by Unacast, through a stolen access key and posted samples of phone location data gathered through ordinary apps and games. Unacast reported the breach to the Norwegian data protection authority.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2025/01/13/gravy-analytics-data-broker-breach-trove-of-location-data-threatens-privacy-millions/",
+          "disclosed": "2025-01",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "Weeks before, the US Federal Trade Commission had ordered Gravy and its Venntel unit to stop selling location data about sensitive places.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "1Health.io",
+      "aliases": [
+        "Vitagene"
+      ],
+      "website": "1health.io",
+      "breaches": [
+        {
+          "title": "Genetic test results left in public storage",
+          "date": "2019-07",
+          "timing_unclear": true,
+          "affected": "About 2,400 customers’ reports, and raw data of others",
+          "categories": [
+            "Genetic data",
+            "Health reports",
+            "Names"
+          ],
+          "description": "The US Federal Trade Commission found that 1Health.io, which sold Vitagene DNA tests, kept customers’ health reports and raw genetic data in online storage that anyone could open, despite promising to protect it, and changed its privacy policy without asking customers.",
+          "source_name": "US Federal Trade Commission",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-says-genetic-testing-company-1health-failed-protect-privacy-security-dna-data-unfairly-changed",
+          "disclosed": "2019-07",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "1Health.io paid $75,000 and was ordered to improve its security and delete data.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Kroll",
+      "aliases": [],
+      "website": "kroll.com",
+      "breaches": [
+        {
+          "title": "2023 SIM swap on an employee’s phone",
+          "date": "2023-08",
+          "affected": "Creditors of the bankrupt FTX, BlockFi and Genesis crypto firms; no total given",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers",
+            "Crypto claim amounts"
+          ],
+          "description": "On 19 August 2023 a criminal got T-Mobile to move a Kroll employee’s phone number to their own SIM card, then used it to reach files Kroll held as claims agent in the FTX, BlockFi and Genesis bankruptcies. Kroll warned creditors to expect phishing emails aimed at stealing their crypto.",
+          "source_name": "Kroll",
+          "source_url": "https://www.kroll.com/en/about-us/news/security-incident",
+          "statement": {
+            "title": "Kroll employee SIM swap attack",
+            "url": "https://www.kroll.com/en/about-us/news/security-incident"
+          },
+          "disclosed": "2023-08",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Rockstar Games",
+      "aliases": [
+        "Take-Two Interactive",
+        "GTA"
+      ],
+      "website": "rockstargames.com",
+      "breaches": [
+        {
+          "title": "2022 theft and leak of Grand Theft Auto VI footage",
+          "date": "2022-09",
+          "affected": "No player data, Rockstar said",
+          "categories": [
+            "Confidential game footage and source code"
+          ],
+          "description": "In September 2022 a teenage member of the Lapsus$ group got into Rockstar Games’ internal Slack and leaked about 90 videos of the unreleased Grand Theft Auto VI. Rockstar confirmed the theft and said it did not expect lasting effects on its games.",
+          "source_name": "NBC News",
+          "source_url": "https://www.nbcnews.com/tech/security/hacker-leaks-videos-rockstar-games-upcoming-grand-theft-auto-vi-rcna48324",
+          "disclosed": "2022-09",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "A UK court ordered the hacker to be detained in a secure hospital.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Electronic Arts",
+      "aliases": [
+        "EA",
+        "EA Sports"
+      ],
+      "website": "ea.com",
+      "breaches": [
+        {
+          "title": "2021 theft of game source code",
+          "date": "2021-06",
+          "affected": "No player data, EA said",
+          "categories": [
+            "Game source code and tools"
+          ],
+          "description": "In June 2021 hackers bought a stolen login cookie for EA’s Slack, tricked IT staff into giving them access, and took about 780GB of data, including source code for FIFA 21 and the Frostbite game engine. EA said no player data was taken.",
+          "source_name": "Video Games Chronicle",
+          "source_url": "https://www.videogameschronicle.com/news/ea-confirms-hackers-have-stolen-source-code-for-fifa-21-and-the-frostbite-engine/",
+          "disclosed": "2021-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Bandai Namco",
+      "aliases": [
+        "Bandai Namco Entertainment"
+      ],
+      "website": "bandainamco.co.jp",
+      "breaches": [
+        {
+          "title": "2022 ransomware attack",
+          "date": "2022-07",
+          "affected": "Bandai Namco gave no total",
+          "categories": [
+            "Customer information in its Asian systems"
+          ],
+          "description": "In July 2022 Bandai Namco, the Japanese maker of Pac-Man and Tekken, confirmed that someone had got into systems of several group companies in Asia outside Japan, and that customer information may have been exposed. The ALPHV ransomware gang claimed the attack.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/japanese-video-game-publisher-bandai-namco-confirms-cyberattack/",
+          "disclosed": "2022-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Insomniac Games",
+      "aliases": [],
+      "website": "insomniac.games",
+      "breaches": [
+        {
+          "title": "2023 Rhysida ransomware leak",
+          "date": "2023-11",
+          "affected": "Current and former employees; no player data",
+          "categories": [
+            "Names",
+            "Passport scans",
+            "Driver’s licenses",
+            "Employment records",
+            "Unreleased game plans"
+          ],
+          "description": "In December 2023 the Rhysida ransomware gang leaked more than a million files stolen from Insomniac Games, the Sony studio behind Marvel’s Spider-Man, including plans for its Wolverine game and employees’ passports and HR files. Sony notified affected staff.",
+          "source_name": "Engadget",
+          "source_url": "https://www.engadget.com/insomniac-says-its-saddened-and-angered-by-massive-leak-of-13-million-files-172822264.html",
+          "disclosed": "2023-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Neopets",
+      "aliases": [],
+      "website": "neopets.com",
+      "breaches": [
+        {
+          "title": "2022 theft of account data",
+          "date": "2021-01",
+          "affected": "Neopets gave no total; the seller claimed about 69 million accounts",
+          "categories": [
+            "Usernames",
+            "Email addresses",
+            "Passwords",
+            "Dates of birth",
+            "IP addresses",
+            "Gender and country"
+          ],
+          "description": "In July 2022 Neopets, the virtual pet game, said a hacker had been inside its systems from January 2021 to July 2022 and had taken account data, including passwords. The hacker who sold the data claimed it covered about 69 million accounts. Neopets made everyone reset their password.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/neopets-says-hackers-had-access-to-its-systems-for-18-months/",
+          "disclosed": "2022-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Wattpad",
+      "aliases": [],
+      "website": "wattpad.com",
+      "breaches": [
+        {
+          "title": "2020 theft of reader accounts",
+          "date": "2020-06",
+          "affected": "Wattpad gave no total; the leaked database held about 268 million email addresses",
+          "categories": [
+            "Usernames",
+            "Email addresses",
+            "Passwords (hashed)",
+            "IP addresses",
+            "Dates of birth"
+          ],
+          "description": "In July 2020 Wattpad, the online story site, said someone had got unauthorised access to some user data. A database of about 268 million email addresses with hashed passwords was sold and then shared on hacking forums. Wattpad said no financial data, phone numbers or messages were taken. Wattpad reset passwords.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/wattpad-data-breach-exposes-account-info-for-millions-of-users/",
+          "disclosed": "2020-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "ParkMobile",
+      "aliases": [],
+      "website": "parkmobile.io",
+      "breaches": [
+        {
+          "title": "2021 theft of parking app accounts",
+          "date": "2021-03",
+          "affected": "About 21 million accounts",
+          "categories": [
+            "Email addresses",
+            "Phone numbers",
+            "License plate numbers",
+            "Passwords (hashed)",
+            "Some mailing addresses"
+          ],
+          "description": "In March 2021 ParkMobile, a US parking payment app, said someone had used a flaw in third-party software to take account data, including license plates and hashed passwords. It said card numbers were not taken. The data on about 21 million users later circulated online.",
+          "source_name": "KrebsOnSecurity",
+          "source_url": "https://krebsonsecurity.com/2021/04/parkmobile-breach-exposes-license-plate-data-mobile-numbers-of-21m-users/",
+          "disclosed": "2021-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Houzz",
+      "aliases": [],
+      "website": "houzz.com",
+      "breaches": [
+        {
+          "title": "2018 theft of user data",
+          "date": "2018-12",
+          "timing_unclear": true,
+          "affected": "Houzz gave no total",
+          "categories": [
+            "Usernames",
+            "Email addresses",
+            "Passwords (hashed and salted)",
+            "IP addresses",
+            "Public profile details"
+          ],
+          "description": "In February 2019 Houzz, the home design site, said someone had taken a file with user data, including hashed passwords and internal account details. It said no card numbers were involved and asked some users to reset their passwords.",
+          "source_name": "Security Affairs",
+          "source_url": "https://securityaffairs.com/80583/data-breach/houzz-data-breach.html",
+          "disclosed": "2019-02",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "LivingSocial",
+      "aliases": [
+        "Groupon"
+      ],
+      "website": "livingsocial.com",
+      "breaches": [
+        {
+          "title": "2013 theft of daily deals accounts",
+          "date": "2013-04",
+          "affected": "More than 50 million customers",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Dates of birth (some)",
+            "Passwords (hashed and salted)"
+          ],
+          "description": "In April 2013 LivingSocial, the daily deals site, said a cyberattack had exposed data on more than 50 million customers, including names, email addresses, some dates of birth and hashed passwords. It reset everyone’s password and said its card database was not accessed. Groupon bought LivingSocial in 2016.",
+          "source_name": "The Next Web",
+          "source_url": "https://thenextweb.com/news/livingsocial-hacked",
+          "disclosed": "2013-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Edmodo",
+      "aliases": [],
+      "website": "edmodo.com",
+      "breaches": [
+        {
+          "title": "2017 theft of education site accounts",
+          "date": "2017-05",
+          "affected": "Edmodo gave no total; the seller claimed about 77 million accounts",
+          "categories": [
+            "Usernames",
+            "Email addresses",
+            "Passwords (hashed and salted)"
+          ],
+          "description": "In May 2017 Edmodo, a school social network used by teachers and pupils, confirmed that someone had taken user account data, after about 77 million records were offered for sale. It said passwords were hashed and salted and reset them. Edmodo shut down in 2022.",
+          "source_name": "Vice",
+          "source_url": "https://www.vice.com/en/article/hacker-steals-millions-of-user-account-details-from-education-platform-edmodo/",
+          "disclosed": "2017-05",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "The US Federal Trade Commission ordered Edmodo to stop collecting children’s data for ads, over a separate case.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Apollo.io",
+      "aliases": [
+        "Apollo"
+      ],
+      "website": "apollo.io",
+      "breaches": [
+        {
+          "title": "2018 theft of a sales contact database",
+          "date": "2018-07",
+          "timing_unclear": true,
+          "affected": "About 212 million contact listings, with about 126 million unique email addresses",
+          "categories": [
+            "Names",
+            "Work email addresses",
+            "Job titles",
+            "Phone numbers",
+            "Company details"
+          ],
+          "description": "In 2018 Apollo, a sales prospecting company, told customers that someone had got into its systems and taken its database of business contacts, about 212 million listings in all, as well as some customers’ imported contacts. It said no payment details or Social Security numbers were taken.",
+          "source_name": "Wired",
+          "source_url": "https://www.wired.com/story/apollo-breach-linkedin-salesforce-data/",
+          "disclosed": "2018-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Saks Fifth Avenue",
+      "aliases": [
+        "Saks",
+        "Saks Off 5th",
+        "Lord & Taylor",
+        "Hudson's Bay",
+        "Hudson’s Bay"
+      ],
+      "website": "saksfifthavenue.com",
+      "breaches": [
+        {
+          "title": "2018 card theft from store tills",
+          "date": "2017-05",
+          "affected": "Hudson’s Bay gave no total; researchers put it at about 5 million cards",
+          "categories": [
+            "Payment card numbers",
+            "Cardholder names"
+          ],
+          "description": "In April 2018 Hudson’s Bay, then the owner of Saks Fifth Avenue, Saks Off 5th and Lord & Taylor, confirmed that card data had been stolen from tills in some of its North American stores, after a hacking group offered about 5 million card numbers for sale. It said online sales were not affected.",
+          "source_name": "Fortune",
+          "source_url": "https://fortune.com/2018/04/01/saks-fifth-avenue-lord-and-taylor-breach/",
+          "disclosed": "2018-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ],
+      "domains": [
+        "saksoff5th.com"
+      ]
+    },
+    {
+      "name": "Macy’s",
+      "aliases": [
+        "Macys",
+        "Macy's"
+      ],
+      "website": "macys.com",
+      "breaches": [
+        {
+          "title": "2019 card skimming code on the checkout page",
+          "date": "2019-10",
+          "affected": "Macy’s gave no total",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Email addresses",
+            "Payment card numbers",
+            "Card security codes"
+          ],
+          "description": "From 7 to 15 October 2019 hackers hid code on macys.com’s checkout and wallet pages that copied card details and contact information as customers typed them. Macy’s removed it when it was found and offered affected customers identity protection.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/macys-customer-payment-info-stolen-in-magecart-data-breach/",
+          "disclosed": "2019-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Hy-Vee",
+      "aliases": [
+        "Hy Vee"
+      ],
+      "website": "hy-vee.com",
+      "breaches": [
+        {
+          "title": "2019 card theft at fuel pumps and restaurants",
+          "date": "2018-11",
+          "affected": "Hy-Vee gave no total",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates",
+            "Cardholder names"
+          ],
+          "description": "In 2019 Hy-Vee, a Midwest US supermarket chain, said malware on payment systems at its fuel pumps, drive-thru coffee shops and restaurants had copied card details from late 2018 to mid 2019. It said its grocery tills and pharmacies were not affected.",
+          "source_name": "Hy-Vee",
+          "source_url": "https://www.hy-vee.com/corporate/news-events/announcements/notice-of-payment-card-data-incident-3/",
+          "disclosed": "2019-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Schnucks",
+      "aliases": [
+        "Schnuck Markets"
+      ],
+      "website": "schnucks.com",
+      "breaches": [
+        {
+          "title": "2013 card theft at supermarket tills",
+          "date": "2012-12",
+          "affected": "About 2.4 million payment cards",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates"
+          ],
+          "description": "In 2013 Schnucks, a supermarket chain in the US Midwest, said malware on its payment systems had copied card details at 79 of its stores between December 2012 and March 2013, and that about 2.4 million cards may have been exposed.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/article/us-schnucks-breach-idUSBRE93D0SW20130414",
+          "disclosed": "2013-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Claire’s",
+      "aliases": [
+        "Claires",
+        "Claire's"
+      ],
+      "website": "claires.com",
+      "breaches": [
+        {
+          "title": "2020 card skimming code on its website",
+          "date": "2020-04",
+          "affected": "Claire’s gave no total",
+          "categories": [
+            "Names",
+            "Payment card numbers",
+            "Card security codes",
+            "Billing addresses"
+          ],
+          "description": "In June 2020 Claire’s, the jewellery and accessories chain, said it had found code on its online shop that tried to copy card details at checkout while its stores were closed for the pandemic. It removed the code and told customers to watch their card statements.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/magecart-hackers-hit-claires-intersport/",
+          "disclosed": "2020-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Hanna Andersson",
+      "aliases": [],
+      "website": "hannaandersson.com",
+      "breaches": [
+        {
+          "title": "2019 card skimming code on its website",
+          "date": "2019-09",
+          "affected": "Hanna Andersson gave no total; the settlement covered more than 200,000 customers",
+          "categories": [
+            "Names",
+            "Shipping addresses",
+            "Billing addresses",
+            "Payment card numbers",
+            "Card security codes"
+          ],
+          "description": "From September to November 2019 hackers hid card skimming code on the online shop of Hanna Andersson, a children’s clothing company. It was found when card data was offered for sale, and the company notified affected customers.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/hanna-andersson-data-breach-hackers-compromise-website-childrens-clothier/",
+          "disclosed": "2020-01",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Hanna Andersson paid $400,000 to settle one of the first lawsuits under the California Consumer Privacy Act.",
+              "year": 2021
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Warby Parker",
+      "aliases": [],
+      "website": "warbyparker.com",
+      "breaches": [
+        {
+          "title": "2018 login attacks on customer accounts",
+          "date": "2018-09",
+          "affected": "197,986 people",
+          "categories": [
+            "Names",
+            "Mailing addresses",
+            "Email addresses",
+            "Payment card information (partial)",
+            "Eyewear prescriptions and health information"
+          ],
+          "description": "From September to November 2018 attackers used email and password pairs stolen elsewhere to log in to Warby Parker customer accounts. The US health department found the company had not properly assessed the risks to customers’ health data or put in place enough safeguards.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/press-room/hhs-ocr-warby-parker-hipaa-penalty.html",
+          "disclosed": "2018-11",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The US health department fined Warby Parker $1.5 million.",
+              "year": 2025
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Zappos",
+      "aliases": [],
+      "website": "zappos.com",
+      "breaches": [
+        {
+          "title": "2012 theft of customer accounts",
+          "date": "2012-01",
+          "affected": "About 24 million customers",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Billing addresses",
+            "Shipping addresses",
+            "Phone numbers",
+            "Last four digits of payment cards",
+            "Passwords (hashed)"
+          ],
+          "description": "In January 2012 Zappos, the online shoe shop owned by Amazon, said hackers had got into its systems and taken customer data on about 24 million accounts. It said full card numbers were not taken and reset every password.",
+          "source_name": "IEEE Spectrum",
+          "source_url": "https://spectrum.ieee.org/zapposcom-customer-database-breached-info-on-more-than-24-million-customers-potentially-accessed",
+          "disclosed": "2012-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Chili’s",
+      "aliases": [
+        "Chilis",
+        "Chili's",
+        "Brinker International"
+      ],
+      "website": "chilis.com",
+      "breaches": [
+        {
+          "title": "2018 card theft at restaurant tills",
+          "date": "2018-03",
+          "affected": "Brinker gave no total",
+          "categories": [
+            "Payment card numbers",
+            "Cardholder names"
+          ],
+          "description": "In May 2018 Brinker International said malware had copied card details at some Chili’s restaurants in the US between March and April 2018. It said it had removed the malware and offered free credit monitoring.",
+          "source_name": "Brinker International",
+          "source_url": "https://www.brinker.com/notice/",
+          "disclosed": "2018-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Checkers",
+      "aliases": [
+        "Checkers & Rally’s",
+        "Rally's",
+        "Rally’s"
+      ],
+      "website": "checkers.com",
+      "breaches": [
+        {
+          "title": "2019 card theft at restaurant tills",
+          "date": "2015-12",
+          "affected": "Customers at 102 restaurants; no total given",
+          "categories": [
+            "Payment card numbers",
+            "Card security codes",
+            "Card expiry dates",
+            "Cardholder names"
+          ],
+          "description": "In May 2019 the Checkers and Rally’s burger chain said malware had been copying card details at 102 of its restaurants in 20 US states, at a few for several years. It removed the malware and offered advice to customers.",
+          "source_name": "Security Affairs",
+          "source_url": "https://securityaffairs.com/86342/breaking-news/checkers-card-breach.html",
+          "disclosed": "2019-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Landry’s",
+      "aliases": [
+        "Landrys",
+        "Landry's",
+        "Golden Nugget",
+        "Bubba Gump"
+      ],
+      "website": "landrysinc.com",
+      "breaches": [
+        {
+          "title": "2019 card theft at restaurant tills",
+          "date": "2019-01",
+          "affected": "Landry’s gave no total",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates",
+            "Cardholder names",
+            "Card security codes (some)"
+          ],
+          "description": "In December 2019 Landry’s, which owns restaurants such as Bubba Gump and the Golden Nugget casinos, said malware on order-entry systems had copied card data when staff swiped customer cards on the wrong devices during 2019.",
+          "source_name": "The Hacker News",
+          "source_url": "https://thehackernews.com/2020/01/landry-pos-malware-attack.html",
+          "disclosed": "2020-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Jimmy John’s",
+      "aliases": [
+        "Jimmy Johns",
+        "Jimmy John's"
+      ],
+      "website": "jimmyjohns.com",
+      "breaches": [
+        {
+          "title": "2014 card theft at sandwich shops",
+          "date": "2014-06",
+          "affected": "Customers at 216 shops; no total given",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates",
+            "Card security codes",
+            "Cardholder names"
+          ],
+          "description": "In September 2014 the Jimmy John’s sandwich chain said a hacker had used stolen login details of one of its till suppliers to install card-copying malware at 216 shops between June and September 2014.",
+          "source_name": "KrebsOnSecurity",
+          "source_url": "https://krebsonsecurity.com/2014/09/jimmy-johns-confirms-breach-at-216-stores/",
+          "disclosed": "2014-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Jason’s Deli",
+      "aliases": [
+        "Jasons Deli",
+        "Jason's Deli"
+      ],
+      "website": "jasonsdeli.com",
+      "breaches": [
+        {
+          "title": "2017 card theft at restaurant tills",
+          "date": "2017-06",
+          "affected": "About 2 million payment cards",
+          "categories": [
+            "Payment card numbers",
+            "Card security codes",
+            "Card expiry dates",
+            "Cardholder names"
+          ],
+          "description": "In January 2018 Jason’s Deli said malware on tills at 164 of its restaurants had copied card data from June to December 2017, about 2 million cards, which had shown up for sale on criminal sites.",
+          "source_name": "Nation’s Restaurant News",
+          "source_url": "https://www.nrn.com/restaurant-technology/jason-s-deli-warns-of-data-breach",
+          "disclosed": "2017-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Eddie Bauer",
+      "aliases": [],
+      "website": "eddiebauer.com",
+      "breaches": [
+        {
+          "title": "2016 card theft at store tills",
+          "date": "2016-01",
+          "affected": "Customers at all of its about 350 stores; no total given",
+          "categories": [
+            "Payment card numbers",
+            "Cardholder names",
+            "Card expiry dates"
+          ],
+          "description": "In August 2016 Eddie Bauer, the outdoor clothing chain, said malware had been copying card details at all its stores in the US and Canada from January to July 2016. It said online sales were not affected.",
+          "source_name": "KrebsOnSecurity",
+          "source_url": "https://krebsonsecurity.com/2016/08/malware-infected-all-eddie-bauer-stores-in-u-s-canada/",
+          "disclosed": "2016-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Newegg",
+      "aliases": [],
+      "website": "newegg.com",
+      "breaches": [
+        {
+          "title": "2018 card skimming code on the checkout page",
+          "date": "2018-08",
+          "affected": "Newegg gave no total",
+          "categories": [
+            "Payment card numbers",
+            "Card security codes",
+            "Card expiry dates",
+            "Names",
+            "Billing addresses"
+          ],
+          "description": "From 14 August to 18 September 2018 the Magecart group hid a few lines of code on Newegg’s checkout page that sent card details to a lookalike website as customers paid. Newegg removed it and emailed customers who had shopped in that time.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2018/09/19/newegg-credit-card-data-breach/",
+          "disclosed": "2018-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Bonobos",
+      "aliases": [],
+      "website": "bonobos.com",
+      "breaches": [
+        {
+          "title": "2021 theft of a customer database backup",
+          "date": "2021-01",
+          "affected": "Bonobos gave no total; the leaked file held about 2.8 million unique email addresses",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Phone numbers",
+            "Home addresses",
+            "Passwords (hashed)",
+            "Partial card numbers"
+          ],
+          "description": "In January 2021 hackers downloaded a backup of Bonobos’ customer database from an outside cloud service and leaked it on a hacking forum. Bonobos, the menswear brand, confirmed the breach and reset passwords, saying card numbers were not exposed in full.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/bonobos-clothing-store-suffers-a-data-breach-hacker-leaks-70gb-database/",
+          "disclosed": "2021-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Amazon",
+      "aliases": [
+        "Amazon.com",
+        "AWS"
+      ],
+      "website": "amazon.com",
+      "breaches": [
+        {
+          "title": "2023 theft of employee contact details through a supplier",
+          "date": "2023-05",
+          "affected": "Employees; Amazon gave no total",
+          "categories": [
+            "Names",
+            "Work email addresses",
+            "Work phone numbers",
+            "Office locations"
+          ],
+          "description": "In November 2024 Amazon confirmed that work contact details of its employees had been taken from a property management supplier during the 2023 MOVEit attacks and leaked online. It said Amazon’s own systems and customer data were not affected.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/amazon-employee-data-leaked-by-hacker/",
+          "disclosed": "2024-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "IHG",
+      "aliases": [
+        "InterContinental Hotels Group",
+        "Holiday Inn",
+        "Crowne Plaza"
+      ],
+      "website": "ihg.com",
+      "breaches": [
+        {
+          "title": "2016 card theft at hotel front desks",
+          "date": "2016-09",
+          "affected": "Guests at about 1,200 franchise hotels; no total given",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates",
+            "Card security codes",
+            "Cardholder names"
+          ],
+          "description": "In April 2017 InterContinental Hotels Group said malware on front desk payment systems had copied guests’ card details at about 1,200 franchised Holiday Inn and other hotels in the US from September to December 2016.",
+          "source_name": "Fortune",
+          "source_url": "https://fortune.com/2017/04/19/intercontinental-hotels-malware/",
+          "disclosed": "2017-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Omni Hotels",
+      "aliases": [
+        "Omni Hotels & Resorts"
+      ],
+      "website": "omnihotels.com",
+      "breaches": [
+        {
+          "title": "2024 ransomware attack on a hotel chain",
+          "date": "2024-03",
+          "affected": "Omni gave no total",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Mailing addresses",
+            "Loyalty program details"
+          ],
+          "description": "On 29 March 2024 ransomware shut down Omni Hotels’ systems, leaving guests unable to book, check in or use room keys for days. Omni later said guest names, contact details and loyalty data were taken, but not payment cards or Social Security numbers. The Daixin gang claimed the attack.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/omni-hotels-confirms-cyberattack-behind-ongoing-it-outage/",
+          "disclosed": "2024-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Radisson",
+      "aliases": [
+        "Radisson Hotel Group",
+        "Radisson Rewards"
+      ],
+      "website": "radissonhotels.com",
+      "breaches": [
+        {
+          "title": "2018 theft of loyalty member data",
+          "date": "2018-09",
+          "affected": "Fewer than 10% of Radisson Rewards members",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers",
+            "Loyalty program details"
+          ],
+          "description": "In October 2018 Radisson Hotel Group said someone had got into its systems in September and taken profile data of fewer than 10% of Radisson Rewards members. It said no card details or passwords were taken and changed affected members’ account numbers.",
+          "source_name": "Security Affairs",
+          "source_url": "https://securityaffairs.com/77530/data-breach/radisson-hotel-group-data-breach.html",
+          "disclosed": "2018-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Motel One",
+      "aliases": [],
+      "website": "motel-one.com",
+      "breaches": [
+        {
+          "title": "2023 ransomware attack on a hotel chain",
+          "date": "2023-09",
+          "affected": "About 150 card holders, and guest addresses",
+          "categories": [
+            "Payment card numbers",
+            "Guest home addresses",
+            "Booking details"
+          ],
+          "description": "In October 2023 Motel One, a German budget hotel chain, said ransomware attackers had got into its systems and taken customer addresses and about 150 card numbers. It said its hotels kept running normally. The ALPHV gang claimed the attack.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2023/10/03/motel-one-says-ransomware-gang-stole-customer-credit-card-data/",
+          "disclosed": "2023-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Huazhu Group",
+      "aliases": [
+        "H World Group",
+        "Huazhu Hotels",
+        "Hanting"
+      ],
+      "website": "huazhu.com",
+      "breaches": [
+        {
+          "title": "2018 hotel guest data offered for sale",
+          "date": "2018-08",
+          "timing_unclear": true,
+          "affected": "About 130 million guests, according to the seller",
+          "categories": [
+            "Names",
+            "ID card numbers",
+            "Phone numbers",
+            "Email addresses",
+            "Hotel stay and booking records"
+          ],
+          "description": "In August 2018 data on about 130 million guests of Huazhu Group, one of China’s largest hotel companies, was offered for sale online, including ID numbers and stay records. Huazhu said it had reported the leak to police and was investigating; a staff member was suspected of uploading database details to a code site.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/article/us-china-cyber-huazhu-idUSKCN1LE0D5",
+          "disclosed": "2018-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Disney",
+      "aliases": [
+        "The Walt Disney Company",
+        "Walt Disney"
+      ],
+      "website": "disney.com",
+      "breaches": [
+        {
+          "title": "2024 leak of internal Slack messages",
+          "date": "2024-05",
+          "affected": "Employees; no customer data, Disney said",
+          "categories": [
+            "Internal messages",
+            "Some employee and customer personal information"
+          ],
+          "description": "In July 2024 a hacker leaked about 1.1TB of Disney’s internal Slack messages and files, after tricking an employee into installing malware disguised as an AI art tool. Disney confirmed it was investigating and later moved off Slack.",
+          "source_name": "US Department of Justice",
+          "source_url": "https://www.justice.gov/usao-cdca/pr/santa-clarita-man-agrees-plead-guilty-hacking-disney-employees-computer-downloading",
+          "disclosed": "2024-07",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "A California man agreed to plead guilty to hacking the employee’s computer.",
+              "year": 2025
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "HBO",
+      "aliases": [
+        "Home Box Office",
+        "HBO Max"
+      ],
+      "website": "hbo.com",
+      "breaches": [
+        {
+          "title": "2017 theft of unreleased shows and scripts",
+          "date": "2017-07",
+          "affected": "No customer data, HBO said",
+          "categories": [
+            "Unreleased episodes and scripts",
+            "Some employee personal information"
+          ],
+          "description": "In July 2017 a hacker stole about 1.5TB of data from HBO, including unaired episodes and Game of Thrones scripts, and leaked some of it while demanding millions in bitcoin. HBO confirmed the attack.",
+          "source_name": "US Attorney’s Office, Southern District of New York",
+          "source_url": "https://www.justice.gov/usao-sdny/pr/acting-manhattan-us-attorney-announces-charges-against-iranian-national-conducting",
+          "disclosed": "2017-07",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "An Iranian man was charged in the US with the hack and extortion.",
+              "year": 2017
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Uniqlo",
+      "aliases": [
+        "Fast Retailing",
+        "GU"
+      ],
+      "website": "uniqlo.com",
+      "breaches": [
+        {
+          "title": "2019 login attacks on online shop accounts",
+          "date": "2019-04",
+          "affected": "461,091 accounts in Japan",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Email addresses",
+            "Dates of birth",
+            "Order history",
+            "Partial card details"
+          ],
+          "description": "In May 2019 Fast Retailing, Uniqlo’s owner, said attackers had used email and password pairs stolen elsewhere to log in to 461,091 accounts on its Japanese Uniqlo and GU online shops in April and May, and reset their passwords.",
+          "source_name": "Dark Reading",
+          "source_url": "https://www.darkreading.com/attacks-breaches/uniqlo-parent-company-says-hack-compromised-461-091",
+          "disclosed": "2019-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "7-Eleven Japan",
+      "aliases": [
+        "7pay",
+        "Seven-Eleven Japan"
+      ],
+      "website": "sej.co.jp",
+      "breaches": [
+        {
+          "title": "2019 takeover of 7pay mobile payment accounts",
+          "date": "2019-07",
+          "affected": "808 customers lost about ¥38.6 million",
+          "categories": [
+            "Account logins",
+            "Mobile payment account balances"
+          ],
+          "description": "Days after it launched in July 2019, criminals took over accounts on 7pay, Seven-Eleven Japan’s payment app, by abusing a weak password reset feature, and ran up about ¥38.6 million in charges on 808 accounts. 7-Eleven refunded customers and shut 7pay down that September.",
+          "source_name": "The Japan Times",
+          "source_url": "https://www.japantimes.co.jp/news/2019/08/01/business/corporate-business/7-eleven-scraps-7pay-smartphone-payment-system/",
+          "disclosed": "2019-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Rakuten",
+      "aliases": [
+        "Rakuten Ichiba",
+        "Rakuten Group"
+      ],
+      "website": "rakuten.co.jp",
+      "breaches": [
+        {
+          "title": "2020 customer data exposed by a cloud setting",
+          "date": "2016-01",
+          "affected": "About 1.49 million records",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Phone numbers",
+            "Business addresses",
+            "Business deal information"
+          ],
+          "description": "In December 2020 Rakuten said a security setting mistake in an outside cloud sales management system had let outsiders reach data from January 2016 to November 2020. It covered about 1.38 million records on businesses and shop owners who had asked about selling on Rakuten Ichiba, plus applicants for Rakuten Card business loans and Rakuten Edy services, about 1.49 million in all. It said it had seen no harm to customers.",
+          "source_name": "Rakuten Group",
+          "source_url": "https://corp.rakuten.co.jp/news/update/2020/1225_01.html",
+          "disclosed": "2020-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Mercado Libre",
+      "aliases": [
+        "Mercado Livre",
+        "MercadoLibre"
+      ],
+      "website": "mercadolibre.com",
+      "breaches": [
+        {
+          "title": "2022 theft of source code and user data",
+          "date": "2022-03",
+          "affected": "About 300,000 users",
+          "categories": [
+            "Some user personal information",
+            "Source code"
+          ],
+          "description": "In March 2022 Mercado Libre, Latin America’s biggest online marketplace, said part of its source code had been accessed and that data of about 300,000 users had been exposed, out of its 140 million. It said it had no sign that passwords, account balances or card data were taken. The Lapsus$ group claimed it.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/technology/mercadolibre-says-some-source-code-was-accessed-data-300000-users-exposed-2022-03-07/",
+          "disclosed": "2022-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "BJ’s Wholesale Club",
+      "aliases": [
+        "BJs",
+        "BJ's Wholesale Club"
+      ],
+      "website": "bjs.com",
+      "breaches": [
+        {
+          "title": "2003 to 2004 theft of card data from store systems",
+          "date": "2003-07",
+          "affected": "Card data used for millions of dollars of fraud; no total given",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates"
+          ],
+          "description": "The US Federal Trade Commission found that BJ’s Wholesale Club kept card data longer than needed, used default passwords and left its store wireless networks open, letting criminals steal card details that were then used for millions of dollars in fraudulent purchases.",
+          "source_name": "US Federal Trade Commission",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2005/06/bjs-wholesale-club-settles-ftc-charges",
+          "disclosed": "2004-03",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "The FTC ordered BJ’s to run a security program with outside audits for 20 years.",
+              "year": 2005
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "DSW",
+      "aliases": [
+        "Designer Shoe Warehouse",
+        "Designer Brands"
+      ],
+      "website": "dsw.com",
+      "breaches": [
+        {
+          "title": "2004 to 2005 theft of card data from shoe stores",
+          "date": "2004-11",
+          "affected": "About 1.4 million cards and 96,000 checking accounts",
+          "categories": [
+            "Payment card numbers",
+            "Bank account numbers from cheques",
+            "Driver’s license numbers"
+          ],
+          "description": "The US Federal Trade Commission found that DSW stored card and cheque data it didn’t need, didn’t limit access to its in-store wireless networks, and let hackers take data on about 1.4 million cards and 96,000 checking accounts from 108 stores.",
+          "source_name": "US Federal Trade Commission",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2005/12/dsw-inc-settles-ftc-charges",
+          "disclosed": "2005-03",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "The FTC ordered DSW to run a security program with outside audits for 20 years.",
+              "year": 2006
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "UCLA Health",
+      "aliases": [
+        "UCLA Health System"
+      ],
+      "website": "uclahealth.org",
+      "breaches": [
+        {
+          "title": "2014 hack of a hospital network",
+          "date": "2014-09",
+          "affected": "About 4.5 million people",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Medical record numbers",
+            "Medicare and health plan ID numbers",
+            "Medical conditions and procedures"
+          ],
+          "description": "In July 2015 UCLA Health said hackers had been inside parts of its network that held patient data since as early as September 2014. It notified about 4.5 million people, and said the data was not encrypted.",
+          "source_name": "Los Angeles Times",
+          "source_url": "https://www.latimes.com/business/la-fi-ucla-medical-data-20150717-story.html",
+          "disclosed": "2015-07",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "UCLA Health agreed to a $7.5 million class action settlement, including money for better security.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Advocate Health Care",
+      "aliases": [
+        "Advocate Aurora Health",
+        "Advocate Medical Group"
+      ],
+      "website": "advocatehealth.com",
+      "breaches": [
+        {
+          "title": "2013 theft of unencrypted computers",
+          "date": "2013-07",
+          "affected": "About 4 million patients",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Health insurance information",
+            "Medical diagnoses and treatment information"
+          ],
+          "description": "In July 2013 four unencrypted desktop computers with patient data were stolen from an Advocate Medical Group office in Illinois, the largest of three incidents that year. The US health department found Advocate had not properly assessed risks or protected the data.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/advocate/index.html",
+          "disclosed": "2013-08",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Advocate paid $5.55 million to the US health department, then the largest such settlement.",
+              "year": 2016
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "NewYork-Presbyterian Hospital",
+      "aliases": [
+        "NewYork-Presbyterian",
+        "Columbia University Medical Center"
+      ],
+      "website": "nyp.org",
+      "breaches": [
+        {
+          "title": "2010 patient records found through internet search",
+          "date": "2010-09",
+          "affected": "6,800 patients",
+          "categories": [
+            "Patient health status",
+            "Vital signs",
+            "Medications",
+            "Laboratory test results"
+          ],
+          "description": "In September 2010 patient records from NewYork-Presbyterian Hospital and Columbia University turned up in internet search results after a Columbia doctor tried to take a personal server off their shared network. The US health department found neither had protected the data properly.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/ny-and-presbyterian-hospital/index.html",
+          "disclosed": "2010-09",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "The hospital and Columbia paid $4.8 million in total to the US health department.",
+              "year": 2014
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "MD Anderson Cancer Center",
+      "aliases": [
+        "MD Anderson",
+        "University of Texas MD Anderson Cancer Center"
+      ],
+      "website": "mdanderson.org",
+      "breaches": [
+        {
+          "title": "2012 and 2013 loss of unencrypted laptop and USB drives",
+          "date": "2012-04",
+          "affected": "About 35,000 patients",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Medical diagnoses and treatment information",
+            "Clinical research data"
+          ],
+          "description": "In 2012 a laptop was stolen from a doctor’s home and two USB drives were lost, all unencrypted and holding data on about 35,000 MD Anderson patients. The US health department fined the cancer centre, but a federal appeals court later overturned the fine.",
+          "source_name": "US Court of Appeals for the Fifth Circuit",
+          "source_url": "https://www.ca5.uscourts.gov/opinions/pub/19/19-60226-CV0.pdf",
+          "disclosed": "2012-06",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The US health department ordered MD Anderson to pay $4.3 million.",
+              "year": 2018
+            },
+            {
+              "kind": "court",
+              "text": "A federal appeals court threw out the fine as arbitrary.",
+              "year": 2021
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "CareFirst BlueCross BlueShield",
+      "aliases": [
+        "CareFirst"
+      ],
+      "website": "carefirst.com",
+      "breaches": [
+        {
+          "title": "2014 hack of a health insurer",
+          "date": "2014-06",
+          "affected": "About 1.1 million members",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Email addresses",
+            "Member ID numbers",
+            "Usernames"
+          ],
+          "description": "In May 2015 CareFirst, a health insurer in Maryland, Washington DC and Virginia, said attackers had got into a database in June 2014 holding data of people who used its websites. It said Social Security numbers, medical and financial details were not in that database.",
+          "source_name": "US Court of Appeals for the DC Circuit",
+          "source_url": "https://law.justia.com/cases/federal/appellate-courts/cadc/16-7108/16-7108-2017-08-01.html",
+          "disclosed": "2015-05",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "A federal appeals court let members’ lawsuit go ahead, ruling that the risk of identity theft was enough to sue.",
+              "year": 2017
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "BlueCross BlueShield of Tennessee",
+      "aliases": [
+        "BCBS of Tennessee",
+        "BCBST"
+      ],
+      "website": "bcbst.com",
+      "breaches": [
+        {
+          "title": "2009 theft of 57 hard drives",
+          "date": "2009-10",
+          "affected": "More than 1 million members",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Health plan ID numbers",
+            "Medical diagnosis codes"
+          ],
+          "description": "In October 2009 thieves took 57 unencrypted hard drives with recordings and screenshots of customer service calls from a closet in a former BlueCross BlueShield of Tennessee office. The US health department found the insurer had not done enough to protect the data.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/examples/bcbst-agreement/index.html",
+          "disclosed": "2009-11",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "The insurer paid $1.5 million, the US health department’s first settlement under its new 2009 breach rules.",
+              "year": 2012
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Horizon Blue Cross Blue Shield of New Jersey",
+      "aliases": [
+        "Horizon BCBSNJ",
+        "Horizon Blue Cross"
+      ],
+      "website": "horizonblue.com",
+      "breaches": [
+        {
+          "title": "2013 theft of two unencrypted laptops",
+          "date": "2013-11",
+          "affected": "About 690,000 members",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Insurance ID numbers",
+            "Some clinical information"
+          ],
+          "description": "In November 2013 two laptops were stolen from Horizon Blue Cross Blue Shield of New Jersey’s headquarters. They were cabled to desks but not encrypted, and held data on about 690,000 members.",
+          "source_name": "New Jersey Attorney General",
+          "source_url": "https://nj.gov/oag/newsreleases17/pr20170217a.html",
+          "disclosed": "2014-01",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Horizon paid $1.1 million to New Jersey and agreed to improve its security.",
+              "year": 2017
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Fresenius Medical Care",
+      "aliases": [
+        "Fresenius Medical Care North America",
+        "Fresenius Kidney Care"
+      ],
+      "website": "fmcna.com",
+      "breaches": [
+        {
+          "title": "2012 thefts and losses of devices with patient data",
+          "date": "2012-02",
+          "affected": "Patients at five dialysis sites; no total given",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Health insurance information",
+            "Medical information"
+          ],
+          "description": "In 2012 five separate incidents at Fresenius Medical Care facilities, including stolen computers and an unencrypted USB drive, exposed patient data. The US health department found the dialysis company had not properly assessed risks across its sites.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/fresenius-medical-care/index.html",
+          "disclosed": "2012-07",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Fresenius paid $3.5 million to the US health department.",
+              "year": 2018
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Touchstone Medical Imaging",
+      "aliases": [
+        "Touchstone Imaging"
+      ],
+      "website": "touchstoneimaging.com",
+      "breaches": [
+        {
+          "title": "2014 patient data left open on a file server",
+          "date": "2014-05",
+          "affected": "307,839 people",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Home addresses",
+            "Social Security numbers",
+            "Medical imaging details"
+          ],
+          "description": "In 2014 the FBI told Touchstone Medical Imaging, a diagnostic imaging company in Tennessee, that its file server allowed anonymous access, which exposed patient data to the internet. The US health department found Touchstone had been slow to investigate and notify patients.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/tmi/index.html",
+          "disclosed": "2014-10",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Touchstone paid $3 million to the US health department.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Cottage Health",
+      "aliases": [
+        "Santa Barbara Cottage Hospital"
+      ],
+      "website": "cottagehealth.org",
+      "breaches": [
+        {
+          "title": "2013 and 2015 patient records left open online",
+          "date": "2013-12",
+          "affected": "About 62,500 people",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Diagnoses and medical procedures",
+            "Lab test results"
+          ],
+          "description": "In December 2013 and again in December 2015 patient records held by Cottage Health, a hospital group in California, were left reachable from the internet because of server settings. The US health department found it had not properly assessed risks or fixed weaknesses.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/cottage-health/index.html",
+          "disclosed": "2014-01",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Cottage Health paid $2 million to California.",
+              "year": 2019
+            },
+            {
+              "kind": "settlement",
+              "text": "Cottage Health paid $3 million to the US health department.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Athens Orthopedic Clinic",
+      "aliases": [],
+      "website": "athensorthopedicclinic.com",
+      "breaches": [
+        {
+          "title": "2016 theft and ransom of patient records",
+          "date": "2016-06",
+          "affected": "208,557 patients",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Home addresses",
+            "Medical procedures and tests",
+            "Health insurance information"
+          ],
+          "description": "In June 2016 the hacking group The Dark Overlord used a supplier’s stolen login to get into Athens Orthopedic Clinic in Georgia, stole patient records and demanded a ransom, posting some of them for sale. The US health department found the clinic had long-standing security failings.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/aoc/index.html",
+          "disclosed": "2016-07",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "The clinic paid $1.5 million to the US health department.",
+              "year": 2020
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Lifespan",
+      "aliases": [
+        "Brown University Health",
+        "Rhode Island Hospital"
+      ],
+      "website": "lifespan.org",
+      "breaches": [
+        {
+          "title": "2017 theft of an unencrypted laptop",
+          "date": "2017-02",
+          "affected": "20,431 patients",
+          "categories": [
+            "Names",
+            "Medical record numbers",
+            "Demographic information",
+            "Medication and health information"
+          ],
+          "description": "In February 2017 an employee’s unencrypted laptop with patient data was stolen from their car. The US health department found that Lifespan, Rhode Island’s largest health system, knew for years it lacked encryption on devices and did not fix it.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/lifespan/index.html",
+          "disclosed": "2017-04",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Lifespan paid $1.04 million to the US health department.",
+              "year": 2020
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "UW Medicine",
+      "aliases": [
+        "University of Washington Medicine"
+      ],
+      "website": "uwmedicine.org",
+      "breaches": [
+        {
+          "title": "2018 patient data left on a public website",
+          "date": "2018-12",
+          "affected": "About 974,000 patients",
+          "categories": [
+            "Names",
+            "Medical record numbers",
+            "Names of medical studies and lab tests"
+          ],
+          "description": "In February 2019 UW Medicine said an internal error had put files with patient data on a public website in December 2018, where search engines could find them. It said no medical records, financial details or Social Security numbers were in the files.",
+          "source_name": "UW Medicine",
+          "source_url": "https://newsroom.uw.edu/news/data-error-exposes-patient-information",
+          "disclosed": "2019-02",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "UnityPoint Health",
+      "aliases": [],
+      "website": "unitypoint.org",
+      "breaches": [
+        {
+          "title": "2018 phishing attack on staff email",
+          "date": "2018-03",
+          "affected": "About 1.4 million patients",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Medical record numbers",
+            "Medical diagnoses and treatment information",
+            "Some Social Security numbers"
+          ],
+          "description": "In 2018 attackers sent UnityPoint Health staff emails that looked like they came from an executive and got into some email accounts holding patient data, the second such attack that year. The Iowa health system notified about 1.4 million patients.",
+          "source_name": "Becker’s Hospital Review",
+          "source_url": "https://www.beckershospitalreview.com/cybersecurity/unitypoint-health-data-breach-affects-1-4m-patients.html",
+          "disclosed": "2018-07",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "UnityPoint agreed to a $2.8 million class action settlement.",
+              "year": 2022
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Lurie Children’s Hospital",
+      "aliases": [
+        "Ann & Robert H. Lurie Children's Hospital of Chicago",
+        "Lurie Children's"
+      ],
+      "website": "luriechildrens.org",
+      "breaches": [
+        {
+          "title": "2024 Rhysida ransomware attack",
+          "date": "2024-01",
+          "affected": "791,784 people",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Health insurance information",
+            "Medical conditions and diagnoses"
+          ],
+          "description": "In late January 2024 the Rhysida ransomware gang got into the systems of Lurie Children’s Hospital in Chicago, which took its systems offline for weeks. The hospital refused to pay, and later notified about 790,000 patients and others that their data had been taken.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/chicago-childrens-hospital-says-791000-impacted-by-ransomware-attack/",
+          "disclosed": "2024-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "McLaren Health Care",
+      "aliases": [
+        "McLaren"
+      ],
+      "website": "mclaren.org",
+      "breaches": [
+        {
+          "title": "2023 ALPHV ransomware attack",
+          "date": "2023-07",
+          "affected": "About 2.2 million people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Health insurance information",
+            "Dates of birth",
+            "Medical information"
+          ],
+          "description": "Ransomware attackers were inside McLaren Health Care’s network in Michigan from late July to late August 2023. McLaren later notified about 2.2 million people. In August 2024 it was hit by ransomware again.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2023/11/13/mclaren-cyberattack-millions-patients-ransomware/",
+          "disclosed": "2023-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Perry Johnson & Associates",
+      "aliases": [
+        "PJ&A",
+        "Perry Johnson"
+      ],
+      "website": "pjats.com",
+      "breaches": [
+        {
+          "title": "2023 hack of a medical transcription company",
+          "date": "2023-03",
+          "affected": "About 9 million patients",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Home addresses",
+            "Medical record numbers",
+            "Medical transcripts",
+            "Some Social Security numbers"
+          ],
+          "description": "Between March and May 2023 hackers got into Perry Johnson & Associates, which types up doctors’ dictated notes for hospitals such as Northwell Health in New York, and took files with patient details and medical transcripts on about 9 million people.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2023/11/15/9-million-patients-had-data-stolen-after-us-medical-transcription-firm-hacked/",
+          "disclosed": "2023-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "MCNA Dental",
+      "aliases": [
+        "Managed Care of North America"
+      ],
+      "website": "mcna.net",
+      "breaches": [
+        {
+          "title": "2023 LockBit ransomware attack",
+          "date": "2023-02",
+          "affected": "About 8.9 million people",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Health insurance information",
+            "Dental care and medical records"
+          ],
+          "description": "Between late February and early March 2023 the LockBit gang got into the systems of MCNA Dental, one of the biggest US dental insurers for children and families on Medicaid, and took data on about 8.9 million people. MCNA refused to pay and the gang published it.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2023/05/31/ransomware-attack-on-us-dental-insurance-giant-exposes-data-of-9-million-patients/",
+          "disclosed": "2023-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Regal Medical Group",
+      "aliases": [
+        "Lakeside Medical Group",
+        "Heritage Provider Network"
+      ],
+      "website": "regalmed.com",
+      "breaches": [
+        {
+          "title": "2022 ransomware attack on doctor groups",
+          "date": "2022-12",
+          "affected": "About 3.3 million patients",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Social Security numbers",
+            "Diagnoses and lab test results",
+            "Prescription and medication health information"
+          ],
+          "description": "In December 2022 ransomware hit Regal Medical Group and three related doctor networks in Southern California. They later notified about 3.3 million patients that their personal and medical data may have been taken.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/3-3-million-impacted-by-ransomware-attack-at-california-healthcare-provider/",
+          "disclosed": "2023-02",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Shields Health Care Group",
+      "aliases": [
+        "Shields"
+      ],
+      "website": "shields.com",
+      "breaches": [
+        {
+          "title": "2022 hack of a medical imaging provider",
+          "date": "2022-03",
+          "affected": "About 2 million people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Home addresses",
+            "Health insurance information",
+            "Diagnoses and medical records"
+          ],
+          "description": "In March 2022 hackers got into Shields Health Care Group, which runs MRI and other imaging centres for hospitals in Massachusetts, and took data on about 2 million patients.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/data-breach-shields-health-care-group-impacts-2-million-patients/",
+          "disclosed": "2022-06",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Shields agreed to a $15.35 million class action settlement.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Cencora",
+      "aliases": [
+        "AmerisourceBergen"
+      ],
+      "website": "cencora.com",
+      "breaches": [
+        {
+          "title": "2024 theft of patient support program data",
+          "date": "2024-02",
+          "affected": "About 1.4 million people, across patient programs of dozens of drug makers",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Health diagnoses",
+            "Prescription and medication health information"
+          ],
+          "description": "In February 2024 Cencora, one of the largest US drug distributors, found that data had been taken from its systems. It held patient data for support programs it runs for drug makers such as Novartis and Bayer, which later notified affected patients.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2024/05/24/cencora-americans-health-data-stolen-breach-cyberattack/",
+          "disclosed": "2024-02",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Cencora agreed to a $40 million class action settlement.",
+              "year": 2025
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Prospect Medical Holdings",
+      "aliases": [
+        "Prospect Medical"
+      ],
+      "website": "pmh.com",
+      "breaches": [
+        {
+          "title": "2023 Rhysida ransomware attack on hospitals",
+          "date": "2023-07",
+          "affected": "More than 340,000 people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Home addresses",
+            "Dates of birth",
+            "Medical records and health insurance information"
+          ],
+          "description": "On 1 August 2023 ransomware took down systems at Prospect Medical Holdings’ hospitals and clinics in Connecticut, Pennsylvania, Rhode Island and California, forcing some emergency rooms to turn away ambulances for weeks. The Rhysida gang claimed it took patient and employee data.",
+          "source_name": "Connecticut Attorney General",
+          "source_url": "https://portal.ct.gov/ag/press-releases/2023-press-releases/attorney-general-tong-statement-on-prospect-medical-cyberattack",
+          "disclosed": "2023-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Tenet Healthcare",
+      "aliases": [
+        "Tenet"
+      ],
+      "website": "tenethealth.com",
+      "breaches": [
+        {
+          "title": "2022 cyberattack on hospitals",
+          "date": "2022-04",
+          "affected": "About 1.2 million patients of two San Antonio affiliates",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Medical records",
+            "Health insurance information"
+          ],
+          "description": "In April 2022 a cyberattack disrupted IT systems at Tenet Healthcare hospitals, forcing some to use paper records and turn away ambulances. Tenet, one of the largest US hospital companies, later said data on about 1.2 million patients of its San Antonio affiliates, Baptist Medical Center and Resolute Health, had been taken.",
+          "source_name": "SC Media",
+          "source_url": "https://www.scworld.com/editorial/analysis/breach/tenet-health-sued-after-affiliate-hack-health-data-theft-impacting-1-2m",
+          "disclosed": "2022-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "CNA Financial",
+      "aliases": [
+        "CNA Insurance"
+      ],
+      "website": "cna.com",
+      "breaches": [
+        {
+          "title": "2021 ransomware attack on an insurer",
+          "date": "2021-03",
+          "affected": "About 75,000 people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Health benefit information"
+          ],
+          "description": "In March 2021 ransomware encrypted thousands of computers at CNA, one of the largest US commercial insurers. CNA later notified about 75,000 people, mostly current and former employees and their families, and was widely reported to have paid a $40 million ransom.",
+          "source_name": "Bloomberg",
+          "source_url": "https://www.bloomberg.com/news/articles/2021-05-20/cna-financial-paid-40-million-in-ransom-after-march-cyberattack",
+          "disclosed": "2021-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "HealthEquity",
+      "aliases": [],
+      "website": "healthequity.com",
+      "breaches": [
+        {
+          "title": "2024 theft through a partner’s account",
+          "date": "2024-03",
+          "affected": "About 4.3 million people",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Social Security numbers",
+            "Employer information",
+            "Health savings account and payment card information"
+          ],
+          "description": "In 2024 HealthEquity, which runs health savings accounts for US employers, said an attacker had used a partner’s stolen login to get into data stored outside its main systems. It notified about 4.3 million people.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2024/07/30/healthequity-data-breach-affects-4-3-million-people/",
+          "disclosed": "2024-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Nelnet Servicing",
+      "aliases": [
+        "Nelnet",
+        "EdFinancial",
+        "Oklahoma Student Loan Authority"
+      ],
+      "website": "nelnet.com",
+      "breaches": [
+        {
+          "title": "2022 student loan account data exposed",
+          "date": "2022-06",
+          "affected": "About 2.5 million student loan borrowers",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers",
+            "Social Security numbers"
+          ],
+          "description": "In June and July 2022 a flaw let someone get into the systems of Nelnet Servicing, which ran the loan portals for EdFinancial and the Oklahoma Student Loan Authority, and take data on about 2.5 million borrowers.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/25-million-impacted-data-breach-nelnet-servicing/",
+          "disclosed": "2022-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "OneMain Financial",
+      "aliases": [
+        "OneMain"
+      ],
+      "website": "onemainfinancial.com",
+      "breaches": [
+        {
+          "title": "Security failings at a lender, including a 2018 breach",
+          "date": "2018-03",
+          "timing_unclear": true,
+          "affected": "OneMain gave no total",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Loan account details",
+            "Customer login access"
+          ],
+          "description": "New York’s financial regulator found that OneMain, a personal loan company, had serious cybersecurity failings, including shared administrator passwords, a password list stored in a plain file named “PASSWORDS”, and weak control of suppliers, and that it had suffered breaches including a 2018 incident at a supplier.",
+          "source_name": "New York State Department of Financial Services",
+          "source_url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202305241",
+          "disclosed": "2023-05",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "OneMain paid a $4.25 million penalty to New York’s financial regulator.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Children’s Hospital Colorado",
+      "aliases": [
+        "Children's Hospital Colorado"
+      ],
+      "website": "childrenscolorado.org",
+      "breaches": [
+        {
+          "title": "2017 and 2020 phishing attacks on staff email",
+          "date": "2017-04",
+          "affected": "About 15,000 patients",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Medical record numbers",
+            "Health and treatment information",
+            "Some Social Security numbers"
+          ],
+          "description": "Phishing attacks in 2017 and 2020 gave outsiders access to Children’s Hospital Colorado staff email accounts holding patient information. The US health department found the hospital had turned off two-step login on one account and had not properly assessed risks.",
+          "source_name": "US Department of Health and Human Services",
+          "source_url": "https://www.hhs.gov/about/news/2024/07/23/hhs-office-civil-rights-settles-hipaa-privacy-security-rule-violations-childrens-hospital-colorado.html",
+          "disclosed": "2020-08",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The hospital paid $548,265 to the US health department.",
+              "year": 2024
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Ardent Health Services",
+      "aliases": [
+        "Ardent Health"
+      ],
+      "website": "ardenthealth.com",
+      "breaches": [
+        {
+          "title": "2023 ransomware attack on hospitals",
+          "date": "2023-11",
+          "affected": "Ardent gave no total",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Medical information",
+            "Health insurance information"
+          ],
+          "description": "On Thanksgiving 2023 ransomware forced Ardent Health Services, which runs about 30 hospitals in six US states, to take its systems offline and divert ambulances from some emergency rooms for days. It later notified patients that data had been taken.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/ardent-hospitals-diverting-patients-following-ransomware-attack/",
+          "disclosed": "2023-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Hospital Sisters Health System",
+      "aliases": [
+        "HSHS"
+      ],
+      "website": "hshs.org",
+      "breaches": [
+        {
+          "title": "2023 cyberattack on a hospital group",
+          "date": "2023-08",
+          "affected": "About 882,000 people",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Medical record numbers",
+            "Health insurance information"
+          ],
+          "description": "In late August 2023 a cyberattack shut down systems at Hospital Sisters Health System, which runs 13 hospitals in Illinois and Wisconsin, for weeks, including its phones and patient portal. It later notified about 882,000 people that data had been taken.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/information-of-883000-stolen-in-crippling-attack-on-hospital-sisters-health-system/",
+          "disclosed": "2023-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Citigroup",
+      "aliases": [
+        "Citi",
+        "Citibank"
+      ],
+      "website": "citigroup.com",
+      "breaches": [
+        {
+          "title": "2011 theft of credit card account data",
+          "date": "2011-05",
+          "affected": "About 360,000 card accounts in North America",
+          "categories": [
+            "Names",
+            "Payment card account numbers",
+            "Email addresses",
+            "Contact details"
+          ],
+          "description": "In June 2011 Citigroup said hackers had got into its online card account site in May and viewed data on about 360,000 North American card accounts, by changing account numbers in the web address once logged in. It said birth dates, Social Security numbers and security codes were not exposed, and reissued cards.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/article/us-citigroup-hacking-idUSTRE7584TQ20110609",
+          "disclosed": "2011-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "TD Ameritrade",
+      "aliases": [
+        "Ameritrade",
+        "Charles Schwab"
+      ],
+      "website": "tdameritrade.com",
+      "breaches": [
+        {
+          "title": "2007 theft of client contact data",
+          "date": "2007-09",
+          "timing_unclear": true,
+          "affected": "About 6.3 million clients",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers"
+          ],
+          "description": "In September 2007 TD Ameritrade said someone had planted code in its systems and taken contact details of about 6.3 million clients, which spammers used to send stock tips. It said account numbers, passwords and Social Security numbers were held elsewhere and not taken.",
+          "source_name": "The New York Times",
+          "source_url": "https://www.nytimes.com/2007/09/15/business/15broker.html",
+          "disclosed": "2007-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "MoneyGram",
+      "aliases": [],
+      "website": "moneygram.com",
+      "breaches": [
+        {
+          "title": "2024 cyberattack on a money transfer company",
+          "date": "2024-09",
+          "affected": "MoneyGram gave no total",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Social Security numbers",
+            "Government ID documents",
+            "Bank account numbers",
+            "Transaction details"
+          ],
+          "description": "On 20 September 2024 attackers tricked MoneyGram’s IT help desk into giving them access, then took customer data, and the money transfer service was down worldwide for about five days. MoneyGram said it had no sign customer funds were taken.",
+          "source_name": "MoneyGram",
+          "source_url": "https://www.moneygram.com/mgo/us/en/m/cyber-incident/",
+          "statement": {
+            "title": "Cybersecurity incident update",
+            "url": "https://www.moneygram.com/mgo/us/en/m/cyber-incident/"
+          },
+          "disclosed": "2024-09",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Prosper",
+      "aliases": [
+        "Prosper Marketplace"
+      ],
+      "website": "prosper.com",
+      "breaches": [
+        {
+          "title": "2025 theft of customer and loan applicant data",
+          "date": "2025-09",
+          "affected": "About 17.6 million email addresses, according to Have I Been Pwned",
+          "categories": [
+            "Names",
+            "Social Security numbers",
+            "Dates of birth",
+            "Home addresses",
+            "Income and employment details"
+          ],
+          "description": "In September 2025 Prosper, a US personal loan platform, said someone had got unauthorised access to its systems and taken customer and loan applicant data, including Social Security numbers. It said customer accounts and funds were not accessed.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/prosper-data-breach-impacts-17-6-million-accounts/",
+          "disclosed": "2025-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "CardSystems Solutions",
+      "aliases": [
+        "CardSystems"
+      ],
+      "website": "cardsystems.com",
+      "breaches": [
+        {
+          "title": "2004 to 2005 theft of card data from a payment processor",
+          "date": "2004-09",
+          "affected": "Tens of millions of cards; about 40 million exposed",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates",
+            "Card security codes"
+          ],
+          "description": "The US Federal Trade Commission found that CardSystems, which processed card payments for small businesses, stored card data it should not have kept and failed to protect it, letting hackers take data on tens of millions of cards. It was one of the largest card breaches of its time.",
+          "source_name": "US Federal Trade Commission",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2006/02/cardsystems-solutions-settles-ftc-charges",
+          "disclosed": "2005-06",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "The FTC ordered CardSystems to run a security program with outside audits for 20 years.",
+              "year": 2006
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Dave & Buster’s",
+      "aliases": [
+        "Dave and Busters",
+        "Dave & Buster's"
+      ],
+      "website": "daveandbusters.com",
+      "breaches": [
+        {
+          "title": "2007 to 2008 card theft at restaurant tills",
+          "date": "2007-04",
+          "affected": "About 130,000 payment cards",
+          "categories": [
+            "Payment card numbers",
+            "Card expiry dates"
+          ],
+          "description": "The US Federal Trade Commission found that Dave & Buster’s, the restaurant and arcade chain, failed to watch its network for intruders, letting hackers install software that captured card data from 2007 to 2008, about 130,000 cards in all.",
+          "source_name": "US Federal Trade Commission",
+          "source_url": "https://www.ftc.gov/news-events/news/press-releases/2010/03/dave-busters-settles-ftc-charges-it-failed-protect-consumers-information",
+          "disclosed": "2008-05",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "The FTC ordered Dave & Buster’s to run a security program with outside audits for 10 years.",
+              "year": 2010
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Tesco Bank",
+      "aliases": [
+        "Tesco"
+      ],
+      "website": "tescobank.com",
+      "breaches": [
+        {
+          "title": "2016 theft from customer current accounts",
+          "date": "2016-11",
+          "affected": "8,261 customers lost £2.26 million",
+          "categories": [
+            "Debit card numbers",
+            "Bank account balances"
+          ],
+          "description": "Over a weekend in November 2016 criminals used weaknesses in Tesco Bank’s debit card systems to make thousands of fake transactions and took £2.26 million from 8,261 customer accounts. Tesco Bank refunded everyone. The UK financial regulator said it was a largely avoidable attack.",
+          "source_name": "UK Financial Conduct Authority",
+          "source_url": "https://www.fca.org.uk/news/press-releases/fca-fines-tesco-bank-failures-2016-cyber-attack",
+          "disclosed": "2016-11",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The Financial Conduct Authority fined Tesco Bank £16.4 million.",
+              "year": 2018
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Travelex",
+      "aliases": [],
+      "website": "travelex.com",
+      "breaches": [
+        {
+          "title": "2020 Sodinokibi ransomware attack",
+          "date": "2019-12",
+          "affected": "Travelex gave no total",
+          "categories": [
+            "Service outage",
+            "Some customer data"
+          ],
+          "description": "On New Year’s Eve 2019 the Sodinokibi ransomware gang encrypted Travelex’s systems, taking its foreign exchange website and services at banks and airports offline for weeks. Travelex reportedly paid a $2.3 million ransom. It said it had no evidence customer data was taken.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/business-51017852",
+          "disclosed": "2020-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Royal Mail",
+      "aliases": [
+        "Royal Mail Group",
+        "International Distribution Services"
+      ],
+      "website": "royalmail.com",
+      "breaches": [
+        {
+          "title": "2023 LockBit ransomware attack",
+          "date": "2023-01",
+          "affected": "Royal Mail gave no total",
+          "categories": [
+            "Service outage",
+            "Some employee and customer data"
+          ],
+          "description": "In January 2023 LockBit ransomware hit Royal Mail’s international shipping systems, stopping it from sending letters and parcels abroad for about six weeks. Royal Mail refused the gang’s £66 million ransom demand.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/business-64244121",
+          "disclosed": "2023-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Southern Water",
+      "aliases": [],
+      "website": "southernwater.co.uk",
+      "breaches": [
+        {
+          "title": "2024 Black Basta ransomware attack",
+          "date": "2024-01",
+          "affected": "About 470,000 customers and some employees",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Dates of birth",
+            "Bank account details",
+            "ID document scans (some)"
+          ],
+          "description": "In January 2024 the Black Basta ransomware gang got into Southern Water’s systems and published some of the data it took. The English water company said it would write to about 5% to 10% of its customers whose personal data was affected, as well as current and former staff.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2024/02/14/uk-utility-giant-southern-water-says-hackers-stole-personal-data-of-hundreds-of-thousands-of-customers/",
+          "disclosed": "2024-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Bupa",
+      "aliases": [
+        "Bupa Global"
+      ],
+      "website": "bupa.com",
+      "breaches": [
+        {
+          "title": "2017 theft of customer data by an employee",
+          "date": "2017-01",
+          "affected": "547,000 customers",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Email addresses",
+            "Nationality",
+            "Health insurance policy details"
+          ],
+          "description": "In 2017 a Bupa employee used a customer system to copy data on 547,000 international health insurance customers, which was then offered for sale online. The UK data protection regulator found Bupa had not watched for unusual activity on the system for months.",
+          "source_name": "The Register",
+          "source_url": "https://www.theregister.com/2018/09/28/bupa_fine_dark_web/",
+          "disclosed": "2017-07",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The Information Commissioner’s Office fined Bupa £175,000.",
+              "year": 2018
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Kido International",
+      "aliases": [
+        "Kido Nurseries",
+        "Kido"
+      ],
+      "website": "kidoschools.com",
+      "breaches": [
+        {
+          "title": "2025 theft of nursery children’s data",
+          "date": "2025-09",
+          "affected": "About 8,000 children, and parents and staff",
+          "categories": [
+            "Children’s names",
+            "Photos",
+            "Home addresses",
+            "Parents’ contact details",
+            "Some health and safeguarding notes"
+          ],
+          "description": "In September 2025 a ransomware group calling itself Radiant stole data from Kido, a chain of nurseries in London, through a childcare software supplier, and posted children’s profiles to pressure the company. After public outcry it took them down and said it had deleted the data. Police arrested two teenagers.",
+          "source_name": "ITPro",
+          "source_url": "https://www.itpro.com/security/teens-arrested-over-nursery-chain-kido-hack",
+          "disclosed": "2025-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Norsk Hydro",
+      "aliases": [
+        "Hydro"
+      ],
+      "website": "hydro.com",
+      "breaches": [
+        {
+          "title": "2019 LockerGoga ransomware attack",
+          "date": "2019-03",
+          "affected": "About 22,000 company computers; no customer data reported",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 19 March 2019 LockerGoga ransomware hit Norsk Hydro, one of the world’s largest aluminium makers, forcing it to switch plants to manual operation. Hydro refused to pay, was open about the attack throughout, and put the cost at about NOK 800 million.",
+          "source_name": "Norsk Hydro",
+          "source_url": "https://www.hydro.com/en/global/media/on-the-agenda/cyber-attack/",
+          "statement": {
+            "title": "Cyber-attack on Hydro",
+            "url": "https://www.hydro.com/en/global/media/on-the-agenda/cyber-attack/"
+          },
+          "disclosed": "2019-03",
+          "status": "confirmed",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "JBS",
+      "aliases": [
+        "JBS USA",
+        "JBS Foods",
+        "Pilgrim's Pride"
+      ],
+      "website": "jbs.com.br",
+      "breaches": [
+        {
+          "title": "2021 REvil ransomware attack on a meat producer",
+          "date": "2021-05",
+          "affected": "No customer, supplier or employee data, JBS said",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 30 May 2021 REvil ransomware hit JBS, the world’s largest meat company, shutting its beef plants in the US, Canada and Australia for days. JBS paid an $11 million ransom in bitcoin to avoid further disruption and said no customer, supplier or employee data was compromised.",
+          "source_name": "NPR",
+          "source_url": "https://www.npr.org/2021/06/09/1004964822/jbs-paid-an-11-million-ransom-to-cyberattackers",
+          "disclosed": "2021-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Maersk",
+      "aliases": [
+        "A.P. Moller-Maersk",
+        "A.P. Møller-Mærsk"
+      ],
+      "website": "maersk.com",
+      "breaches": [
+        {
+          "title": "2017 NotPetya malware attack",
+          "date": "2017-06",
+          "affected": "No customer data reported",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 27 June 2017 the NotPetya malware, spread through Ukrainian accounting software, wiped tens of thousands of Maersk’s computers, halting the shipping giant’s port terminals and booking systems around the world. Maersk rebuilt its network in about ten days and put the cost at up to $300 million.",
+          "source_name": "Wired",
+          "source_url": "https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/",
+          "disclosed": "2017-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Merck",
+      "aliases": [
+        "Merck & Co.",
+        "MSD"
+      ],
+      "website": "merck.com",
+      "breaches": [
+        {
+          "title": "2017 NotPetya malware attack",
+          "date": "2017-06",
+          "affected": "No patient data reported",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 27 June 2017 NotPetya malware wiped about 40,000 of Merck’s computers, disrupting drug manufacturing and research, and the company estimated its losses at about $1.4 billion. Its insurers refused to pay, calling NotPetya an act of war.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/legal/litigation/merck-insurers-settle-litigation-over-14-bln-notpetya-cyberattack-claim-2024-01-04/",
+          "disclosed": "2017-06",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "New Jersey courts ruled the insurers’ war exclusion did not apply, and Merck later settled with them.",
+              "year": 2023
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Clorox",
+      "aliases": [
+        "The Clorox Company"
+      ],
+      "website": "thecloroxcompany.com",
+      "breaches": [
+        {
+          "title": "2023 cyberattack on a consumer goods maker",
+          "date": "2023-08",
+          "affected": "No customer data reported",
+          "categories": [
+            "Service outage",
+            "Some employee data"
+          ],
+          "description": "In August 2023 attackers got into Clorox’s network by tricking its IT help desk, an outside supplier, into resetting passwords. Orders and production were disrupted for weeks, leaving its products short on shelves, and Clorox put the cost at about $49 million.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/legal/clorox-sues-cognizant-over-380-million-cyberattack-2025-07-22/",
+          "disclosed": "2023-08",
+          "outcomes": [
+            {
+              "kind": "court",
+              "text": "Clorox sued Cognizant, its IT help desk supplier, for $380 million over the attack.",
+              "year": 2025
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Halliburton",
+      "aliases": [],
+      "website": "halliburton.com",
+      "breaches": [
+        {
+          "title": "2024 RansomHub attack on an oilfield services company",
+          "date": "2024-08",
+          "affected": "Halliburton gave no total",
+          "categories": [
+            "Company data",
+            "Service outage"
+          ],
+          "description": "In August 2024 ransomware attackers got into Halliburton’s systems and took data, forcing it to shut some systems down. Halliburton, one of the largest oilfield services companies, said it cost about $35 million. The RansomHub gang was linked to the attack.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/technology/cybersecurity/halliburton-says-unauthorized-third-party-accessed-exfiltrated-information-2024-08-30/",
+          "disclosed": "2024-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "American Water Works",
+      "aliases": [
+        "American Water"
+      ],
+      "website": "amwater.com",
+      "breaches": [
+        {
+          "title": "2024 cyberattack on the largest US water utility",
+          "date": "2024-10",
+          "affected": "American Water gave no total",
+          "categories": [
+            "Customer portal and billing outage"
+          ],
+          "description": "In October 2024 American Water, the largest regulated water utility in the US, found unauthorised activity in its systems and shut down its customer portal and billing, pausing bills for about two weeks. It said water treatment and supply were not affected.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/technology/cybersecurity/american-water-works-says-it-was-hit-by-cybersecurity-incident-2024-10-07/",
+          "disclosed": "2024-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Johnson Controls",
+      "aliases": [
+        "JCI"
+      ],
+      "website": "johnsoncontrols.com",
+      "breaches": [
+        {
+          "title": "2023 Dark Angels ransomware attack",
+          "date": "2023-09",
+          "affected": "Johnson Controls gave no total",
+          "categories": [
+            "Company data",
+            "Service outage"
+          ],
+          "description": "In September 2023 ransomware hit Johnson Controls, a maker of building security and air conditioning systems, which said attackers had taken data from its systems. The Dark Angels gang demanded $51 million, and the attack cost the company about $27 million.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/johnson-controls-says-ransomware-attack-cost-27-million-data-stolen/",
+          "disclosed": "2023-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "FedEx",
+      "aliases": [
+        "Bongo International"
+      ],
+      "website": "fedex.com",
+      "breaches": [
+        {
+          "title": "2018 scanned ID documents left in open cloud storage",
+          "date": "2018-02",
+          "timing_unclear": true,
+          "affected": "About 119,000 scanned documents",
+          "categories": [
+            "Passport scans",
+            "Driver’s licenses",
+            "Names",
+            "Home addresses",
+            "Phone numbers"
+          ],
+          "description": "In February 2018 researchers found that Bongo International, a shipping company FedEx bought in 2014, had left more than 119,000 scanned customer IDs, such as passports and driver’s licenses, in online storage anyone could open. FedEx confirmed it and secured the data.",
+          "source_name": "ZDNet",
+          "source_url": "https://www.zdnet.com/article/unsecured-server-exposes-fedex-customer-records/",
+          "disclosed": "2018-02",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "DP World Australia",
+      "aliases": [
+        "DP World"
+      ],
+      "website": "dpworld.com",
+      "breaches": [
+        {
+          "title": "2023 cyberattack on ports",
+          "date": "2023-11",
+          "affected": "Current and former employees",
+          "categories": [
+            "Employee personal information",
+            "Port operations outage"
+          ],
+          "description": "On 10 November 2023 a cyberattack forced DP World Australia, which handles about 40% of Australia’s sea freight, to cut its ports off from the internet for three days, stranding tens of thousands of containers. It later said attackers had taken some employee data.",
+          "source_name": "DP World",
+          "source_url": "https://www.dpworld.com/australia/contact-us/cybersecurity-incident",
+          "disclosed": "2023-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Honda",
+      "aliases": [
+        "Honda Motor"
+      ],
+      "website": "honda.com",
+      "breaches": [
+        {
+          "title": "2020 ransomware attack on car plants",
+          "date": "2020-06",
+          "affected": "No customer data reported",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "In June 2020 ransomware hit Honda’s internal network, halting some car and motorcycle factories in the US, Japan, Brazil and India and disrupting its customer service. Honda said there was no evidence that customer data was lost.",
+          "source_name": "BBC News",
+          "source_url": "https://www.bbc.co.uk/news/technology-52982427",
+          "disclosed": "2020-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Mitsubishi Electric",
+      "aliases": [],
+      "website": "mitsubishielectric.com",
+      "breaches": [
+        {
+          "title": "2019 hack of the company network",
+          "date": "2019-06",
+          "affected": "About 8,000 people, mostly job applicants and employees",
+          "categories": [
+            "Names",
+            "Employment details",
+            "Defence and infrastructure documents"
+          ],
+          "description": "In January 2020 Mitsubishi Electric said hackers, reported to be a Chinese group, had got into its network in 2019 and may have taken personal data of about 8,000 people and some confidential business and government documents.",
+          "source_name": "The Japan Times",
+          "source_url": "https://www.japantimes.co.jp/news/2020/01/20/business/corporate-business/mitsubishi-electric-hit-cyberattack/",
+          "disclosed": "2020-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Olympus",
+      "aliases": [
+        "Olympus Corporation"
+      ],
+      "website": "olympus-global.com",
+      "breaches": [
+        {
+          "title": "2021 BlackMatter ransomware attack",
+          "date": "2021-09",
+          "affected": "Olympus gave no total",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "In September 2021 BlackMatter ransomware hit Olympus’s systems in Europe, the Middle East and Africa, and a second attack in October hit its systems in the Americas. The Japanese camera and medical equipment maker took systems offline to contain them.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2021/09/12/technology-giant-olympus-hit-by-blackmatter-ransomware/",
+          "disclosed": "2021-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Foxconn",
+      "aliases": [
+        "Hon Hai Precision Industry"
+      ],
+      "website": "foxconn.com",
+      "breaches": [
+        {
+          "title": "2020 DoppelPaymer ransomware attack",
+          "date": "2020-11",
+          "affected": "Foxconn gave no total",
+          "categories": [
+            "Company files",
+            "Service outage"
+          ],
+          "description": "Over Thanksgiving weekend 2020 the DoppelPaymer ransomware gang hit a Foxconn factory in Mexico, encrypting about 1,200 servers, stealing files and demanding about $34 million. Foxconn, which assembles iPhones, confirmed the attack. It was hit again in 2022 and 2024.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/foxconn-electronics-giant-hit-by-ransomware-34-million-ransom/",
+          "disclosed": "2020-12",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Lockheed Martin",
+      "aliases": [],
+      "website": "lockheedmartin.com",
+      "breaches": [
+        {
+          "title": "2011 attack using stolen RSA security tokens",
+          "date": "2011-05",
+          "affected": "No customer or programme data, Lockheed said",
+          "categories": [
+            "Login security token data"
+          ],
+          "description": "In May 2011 attackers used information stolen from RSA about its SecurID login tokens to try to break into the network of Lockheed Martin, the biggest US defence contractor. Lockheed said it spotted and stopped the attack and that no customer, programme or employee data was compromised.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/article/us-lockheed-network-idUSTRE74S1GL20110529",
+          "disclosed": "2011-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Sopra Steria",
+      "aliases": [],
+      "website": "soprasteria.com",
+      "breaches": [
+        {
+          "title": "2020 Ryuk ransomware attack",
+          "date": "2020-10",
+          "affected": "No customer data reported",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "In October 2020 Ryuk ransomware hit Sopra Steria, a large French IT services company that works for European governments and banks. It said it contained the attack within hours, found no leaks of customer data, and put the cost at up to €50 million.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/financial-impact-ransomware-attack-sopra-steria-could-reach-50-million/",
+          "disclosed": "2020-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Indigo Books & Music",
+      "aliases": [
+        "Indigo",
+        "Chapters"
+      ],
+      "website": "indigo.ca",
+      "breaches": [
+        {
+          "title": "2023 LockBit ransomware attack",
+          "date": "2023-02",
+          "affected": "Current and former employees; no customer data, Indigo said",
+          "categories": [
+            "Names",
+            "Employee records",
+            "Home addresses",
+            "Bank account details",
+            "Employee contact details"
+          ],
+          "description": "On 8 February 2023 LockBit ransomware took down Indigo’s website and in-store card payments in Canada for weeks. Indigo, Canada’s biggest bookseller, refused to pay, said customer data was not affected and told current and former employees their personal data had been taken.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/canadian-bookstore-chain-indigo-says-employee-data-stolen-in-ransomware-attack/",
+          "disclosed": "2023-02",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Suncor Energy",
+      "aliases": [
+        "Suncor",
+        "Petro-Canada"
+      ],
+      "website": "suncor.com",
+      "breaches": [
+        {
+          "title": "2023 cyberattack on an oil company",
+          "date": "2023-06",
+          "affected": "Suncor gave no total",
+          "categories": [
+            "Service outage",
+            "Some customer and employee data"
+          ],
+          "description": "In June 2023 a cyberattack on Suncor Energy, Canada’s second-largest oil company, knocked out card and app payments and Petro-Points rewards at its Petro-Canada gas stations for days. Suncor said some data was taken, and Petro-Canada told some Petro-Points members their contact details may have been affected.",
+          "source_name": "Global News",
+          "source_url": "https://globalnews.ca/news/9815865/suncor-cyberattack-petro-points/",
+          "disclosed": "2023-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "SingHealth",
+      "aliases": [
+        "Singapore Health Services",
+        "IHiS"
+      ],
+      "website": "singhealth.com.sg",
+      "breaches": [
+        {
+          "title": "2018 theft of patient records",
+          "date": "2018-06",
+          "affected": "About 1.5 million patients, including the Prime Minister",
+          "categories": [
+            "Names",
+            "NRIC ID numbers",
+            "Home addresses",
+            "Dates of birth",
+            "Gender and ethnicity",
+            "Outpatient medication and health records (about 160,000 patients)"
+          ],
+          "description": "Between June and July 2018 state-linked hackers got into SingHealth, Singapore’s largest public health group, and took personal data of about 1.5 million patients and the medication records of about 160,000, including Prime Minister Lee Hsien Loong. A public inquiry found staff failings and weak security.",
+          "source_name": "Personal Data Protection Commission Singapore",
+          "source_url": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Press-Room/2019/Media-Release---SingHealth-and-IHIS_15-Jan-2019.pdf",
+          "disclosed": "2018-07",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "Singapore’s data protection regulator fined SingHealth S$250,000 and its IT provider IHiS S$750,000.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "RedMart",
+      "aliases": [
+        "Lazada",
+        "Lazada RedMart"
+      ],
+      "website": "redmart.lazada.sg",
+      "breaches": [
+        {
+          "title": "2020 theft of grocery shopper accounts",
+          "date": "2020-10",
+          "affected": "About 1.1 million accounts",
+          "categories": [
+            "Names",
+            "Phone numbers",
+            "Email addresses",
+            "Home addresses",
+            "Passwords (hashed)",
+            "Partial card numbers"
+          ],
+          "description": "In October 2020 Lazada said data on about 1.1 million accounts of RedMart, its Singapore grocery service, had been taken from a database run by an outside supplier and offered for sale. The database had not been updated in 18 months. Lazada logged out affected users.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/tech-news/personal-data-of-11-million-lazada-redmart-accounts-stolen-in-security-breach",
+          "disclosed": "2020-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "ShopBack",
+      "aliases": [],
+      "website": "shopback.com",
+      "breaches": [
+        {
+          "title": "2020 theft of cashback app data",
+          "date": "2020-09",
+          "affected": "ShopBack gave no total",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Phone numbers",
+            "Home addresses",
+            "Partial card numbers",
+            "Bank account numbers"
+          ],
+          "description": "In September 2020 ShopBack, a Singapore cashback shopping app, said someone had got unauthorised access to a system holding customer data. It said full card numbers were not held and logged users out.",
+          "source_name": "The Straits Times",
+          "source_url": "https://www.straitstimes.com/tech/tech-news/shopback-hit-by-data-breach-says-no-card-details-compromised",
+          "disclosed": "2020-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Razer",
+      "aliases": [],
+      "website": "razer.com",
+      "breaches": [
+        {
+          "title": "2020 shop order database left open online",
+          "date": "2020-08",
+          "affected": "About 100,000 customers",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Phone numbers",
+            "Order details",
+            "Billing and shipping addresses"
+          ],
+          "description": "In September 2020 a researcher found that a database with order details of about 100,000 Razer online shop customers had been left open on the internet for weeks. Razer, the gaming hardware maker, thanked the researcher and secured it, saying no card or password data was exposed.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/razer-customer-data-exposed-server-misconfiguration/",
+          "disclosed": "2020-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Hong Kong Broadband Network",
+      "aliases": [
+        "HKBN"
+      ],
+      "website": "hkbn.net",
+      "breaches": [
+        {
+          "title": "2018 theft of an old customer database",
+          "date": "2018-04",
+          "affected": "About 380,000 customers and applicants",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers",
+            "Hong Kong ID numbers",
+            "Payment card numbers (about 43,000)"
+          ],
+          "description": "In April 2018 Hong Kong Broadband Network said hackers had got into an inactive database from 2012 holding data of about 380,000 current and former customers and service applicants, including about 43,000 card numbers.",
+          "source_name": "Hong Kong Privacy Commissioner",
+          "source_url": "https://www.pcpd.org.hk/english/news_events/media_statements/press_20190221.html",
+          "disclosed": "2018-04",
+          "outcomes": [
+            {
+              "kind": "investigation",
+              "text": "The Privacy Commissioner found HKBN broke data protection rules by keeping old customer data too long and not securing it, and ordered it to fix this.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "KT",
+      "aliases": [
+        "KT Corporation",
+        "Korea Telecom",
+        "olleh"
+      ],
+      "website": "kt.com",
+      "breaches": [
+        {
+          "title": "2014 theft of mobile customer data",
+          "date": "2013-02",
+          "affected": "About 12 million customers",
+          "categories": [
+            "Names",
+            "Resident registration numbers",
+            "Phone numbers",
+            "Home addresses",
+            "Bank account numbers",
+            "Payment card numbers"
+          ],
+          "description": "In March 2014 South Korean police said two hackers had used a program to pull data on about 12 million KT mobile customers from its website over about a year, and sold it to telemarketers. It was KT’s second big leak in two years.",
+          "source_name": "The Korea Herald",
+          "source_url": "https://www.koreaherald.com/view.php?ud=20140306001345",
+          "disclosed": "2014-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Interpark",
+      "aliases": [
+        "Interpark Triple",
+        "NOL Universe"
+      ],
+      "website": "interpark.com",
+      "breaches": [
+        {
+          "title": "2016 theft of shopping site member data",
+          "date": "2016-05",
+          "affected": "About 10.3 million members",
+          "categories": [
+            "Names",
+            "Usernames",
+            "Email addresses",
+            "Home addresses",
+            "Phone numbers",
+            "Passwords (hashed)"
+          ],
+          "description": "In May 2016 North Korea-linked hackers sent malware to an Interpark employee by email and used it to take data on about 10.3 million members of the South Korean online shopping site, then demanded about ₩3 billion in bitcoin. Interpark didn’t pay.",
+          "source_name": "The Korea Herald",
+          "source_url": "https://www.koreaherald.com/view.php?ud=20160728000923",
+          "disclosed": "2016-07",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "South Korea’s communications regulator fined Interpark about ₩4.5 billion, then a record.",
+              "year": 2016
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "KB Kookmin Card",
+      "aliases": [
+        "KB Card",
+        "KB Financial"
+      ],
+      "website": "kbcard.com",
+      "breaches": [
+        {
+          "title": "2013 theft of cardholder data by a contractor",
+          "date": "2013-06",
+          "timing_unclear": true,
+          "affected": "About 104 million records covering about 85 million accounts at three card firms",
+          "categories": [
+            "Names",
+            "Resident registration numbers",
+            "Phone numbers",
+            "Home addresses",
+            "Payment card numbers",
+            "Card expiry dates",
+            "Income and credit ratings"
+          ],
+          "description": "In January 2014 South Korean prosecutors said a worker at the Korea Credit Bureau, hired to build fraud detection systems, had copied about 104 million records from KB Kookmin Card, Lotte Card and NH NongHyup Card onto a USB drive and sold some to marketers. The card firms’ executives resigned and customers rushed to replace cards.",
+          "source_name": "South Korea Financial Services Commission",
+          "source_url": "https://fsc.go.kr/eng/pr010101/22048",
+          "disclosed": "2014-01",
+          "outcomes": [
+            {
+              "kind": "order",
+              "text": "Regulators suspended the three card firms from signing up new customers for three months.",
+              "year": 2014
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "SK Communications",
+      "aliases": [
+        "Nate",
+        "Cyworld",
+        "SK Comms"
+      ],
+      "website": "skcomms.co.kr",
+      "breaches": [
+        {
+          "title": "2011 theft of Nate and Cyworld member data",
+          "date": "2011-07",
+          "affected": "About 35 million members",
+          "categories": [
+            "Names",
+            "Usernames",
+            "Resident registration numbers",
+            "Phone numbers",
+            "Email addresses",
+            "Passwords (encrypted)"
+          ],
+          "description": "In July 2011 hackers, said by Korean police to be from China, got into SK Communications, which ran the Nate portal and the Cyworld social network, and took data on about 35 million people, most of South Korea’s population at the time.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/article/us-korea-hacking-idUSTRE76S1XV20110729",
+          "disclosed": "2011-07",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Yes24",
+      "aliases": [],
+      "website": "yes24.com",
+      "breaches": [
+        {
+          "title": "2025 ransomware attack on a book and ticket seller",
+          "date": "2025-06",
+          "affected": "Yes24 gave no total",
+          "categories": [
+            "Service outage",
+            "Customer account and order data"
+          ],
+          "description": "On 9 June 2025 ransomware took down Yes24, one of South Korea’s largest online book and concert ticket sellers, for about four days, and it was hit again in August. Yes24 apologised and offered customers compensation.",
+          "source_name": "The Korea Herald",
+          "source_url": "https://www.koreaherald.com/article/10508877",
+          "disclosed": "2025-06",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Weibo",
+      "aliases": [
+        "Sina Weibo"
+      ],
+      "website": "weibo.com",
+      "breaches": [
+        {
+          "title": "2019 scraping of user phone numbers",
+          "date": "2019-01",
+          "timing_unclear": true,
+          "affected": "About 538 million users, according to the seller",
+          "categories": [
+            "Phone numbers",
+            "Usernames",
+            "Gender and location"
+          ],
+          "description": "In March 2020 data on about 538 million Weibo users was offered for sale, including 172 million phone numbers. Weibo said the phone numbers had been gathered in 2019 by abusing its contact matching feature and that no passwords were taken.",
+          "source_name": "ZDNet",
+          "source_url": "https://www.zdnet.com/article/hacker-selling-data-of-538-million-weibo-users/",
+          "disclosed": "2020-03",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Jubilant FoodWorks",
+      "aliases": [
+        "Domino's India",
+        "Domino’s India"
+      ],
+      "website": "jubilantfoodworks.com",
+      "breaches": [
+        {
+          "title": "2021 theft of Domino’s India customer orders",
+          "date": "2021-03",
+          "affected": "About 180 million order records, according to the seller",
+          "categories": [
+            "Names",
+            "Phone numbers",
+            "Email addresses",
+            "Delivery addresses",
+            "Order details"
+          ],
+          "description": "In April 2021 a seller offered what it claimed was data on about 180 million Domino’s India orders, including names, phone numbers and delivery addresses. Jubilant FoodWorks, which runs Domino’s in India, said it had an information security incident on 24 March 2021 and that no card or financial data was taken.",
+          "source_name": "The News Minute",
+          "source_url": "https://www.thenewsminute.com/article/dominos-pizza-data-breach-jubilant-foodworks-says-no-financial-data-leaked-147572",
+          "disclosed": "2021-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ],
+      "domains": [
+        "dominos.co.in"
+      ]
+    },
+    {
+      "name": "BigBasket",
+      "aliases": [
+        "Tata BigBasket"
+      ],
+      "website": "bigbasket.com",
+      "breaches": [
+        {
+          "title": "2020 theft of grocery app accounts",
+          "date": "2020-10",
+          "affected": "About 20 million users",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Phone numbers",
+            "Home addresses",
+            "Dates of birth",
+            "Passwords (hashed)",
+            "IP addresses"
+          ],
+          "description": "In November 2020 data on about 20 million users of BigBasket, an Indian online grocery service, was offered for sale. BigBasket said it was aware of a breach, had filed a police complaint, and did not store card details.",
+          "source_name": "Business Standard",
+          "source_url": "https://www.business-standard.com/article/companies/bigbasket-database-of-20-million-customers-hacked-120110800800_1.html",
+          "disclosed": "2020-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Unacademy",
+      "aliases": [],
+      "website": "unacademy.com",
+      "breaches": [
+        {
+          "title": "2020 theft of learner accounts",
+          "date": "2020-01",
+          "affected": "About 11 million accounts, Unacademy said; the seller claimed about 22 million",
+          "categories": [
+            "Usernames",
+            "Email addresses",
+            "Passwords (hashed)",
+            "Names"
+          ],
+          "description": "In May 2020 data on about 22 million users of Unacademy, an Indian online learning company, was offered for sale. Unacademy confirmed a breach of about 11 million accounts, saying only basic account details were taken and no financial data.",
+          "source_name": "The News Minute",
+          "source_url": "https://www.thenewsminute.com/atom/unacademy-assures-users-sensitive-info-safe-after-admitting-data-breach-124171",
+          "disclosed": "2020-05",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Upstox",
+      "aliases": [
+        "RKSV Securities"
+      ],
+      "website": "upstox.com",
+      "breaches": [
+        {
+          "title": "2021 theft of investor KYC data",
+          "date": "2021-04",
+          "affected": "Upstox gave no total; a security researcher put it at about 2.5 million customers",
+          "categories": [
+            "Names",
+            "Phone numbers",
+            "Email addresses",
+            "Bank account details",
+            "ID documents and KYC information"
+          ],
+          "description": "In April 2021 Upstox, a large Indian stock trading app, said someone had got unauthorised access to customer data held by an outside storage provider, including identity documents, and reset passwords. It said customer funds and securities were safe.",
+          "source_name": "Business Standard",
+          "source_url": "https://www.business-standard.com/article/companies/upstox-alerts-users-of-data-breach-says-funds-securities-remain-safe-121041100455_1.html",
+          "disclosed": "2021-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "AOL",
+      "aliases": [
+        "AOL Mail",
+        "America Online"
+      ],
+      "website": "aol.com",
+      "breaches": [
+        {
+          "title": "2014 theft of email account data",
+          "date": "2014-04",
+          "affected": "AOL gave no total; it said about 2% of accounts were used to send spoofed spam",
+          "categories": [
+            "Email addresses",
+            "Home addresses",
+            "Address books",
+            "Passwords (encrypted)",
+            "Security questions and answers (encrypted)"
+          ],
+          "description": "In April 2014 AOL said hackers had taken data on a significant number of its email users, including addresses, contact lists, encrypted passwords and encrypted security answers. Spammers used it to send messages that looked like they came from about 2% of AOL accounts. AOL told users to change passwords and security questions and said no card data was taken.",
+          "source_name": "NBC News",
+          "source_url": "https://www.nbcnews.com/tech/security/youve-got-hacked-aol-confirms-significant-number-mail-users-hit-n91701",
+          "disclosed": "2014-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Cebuana Lhuillier",
+      "aliases": [
+        "PJ Lhuillier"
+      ],
+      "website": "cebuanalhuillier.com",
+      "breaches": [
+        {
+          "title": "2019 hack of a marketing email server",
+          "date": "2019-01",
+          "affected": "About 900,000 customers",
+          "categories": [
+            "Names",
+            "Dates of birth",
+            "Home addresses",
+            "Income sources"
+          ],
+          "description": "In January 2019 Cebuana Lhuillier, the largest pawnshop and money transfer chain in the Philippines, said hackers had got into a marketing email server and taken data on about 900,000 customers. It said no transaction data was affected.",
+          "source_name": "The Philippine Star",
+          "source_url": "https://www.philstar.com/business/2019/01/19/1886427/cebuana-lhuillier-hit-data-breach",
+          "disclosed": "2019-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Netshoes",
+      "aliases": [],
+      "website": "netshoes.com.br",
+      "breaches": [
+        {
+          "title": "2018 leak of shopper data",
+          "date": "2017-12",
+          "timing_unclear": true,
+          "affected": "About 2 million customers",
+          "categories": [
+            "Names",
+            "CPF tax ID numbers",
+            "Email addresses",
+            "Dates of birth",
+            "Order history"
+          ],
+          "description": "In early 2018 data on about 2 million customers of Netshoes, a Brazilian online sports shop, was published online. Prosecutors in Brazil’s Federal District investigated and said the company had failed to protect customers.",
+          "source_name": "Tecnoblog",
+          "source_url": "https://tecnoblog.net/noticias/netshoes-acordo-mpdft-vazamento-dados/",
+          "disclosed": "2018-01",
+          "outcomes": [
+            {
+              "kind": "settlement",
+              "text": "Netshoes agreed to pay R$500,000 in a settlement with Brazilian prosecutors.",
+              "year": 2019
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Loblaw",
+      "aliases": [
+        "PC Optimum",
+        "Shoppers Drug Mart",
+        "President's Choice"
+      ],
+      "website": "loblaw.ca",
+      "breaches": [
+        {
+          "title": "2018 takeover of PC Optimum loyalty accounts",
+          "date": "2018-03",
+          "affected": "Loblaw gave no total",
+          "categories": [
+            "Account logins (taken from somewhere else)",
+            "Loyalty point balances"
+          ],
+          "description": "In 2018 criminals used email and password pairs stolen from other sites to log in to PC Optimum loyalty accounts, Canada’s largest points program run by Loblaw and Shoppers Drug Mart, and spent members’ points. Loblaw said its own systems were not breached, blamed reused passwords and restored lost points.",
+          "source_name": "CBC News",
+          "source_url": "https://www.cbc.ca/news/business/pc-optimum-points-stolen-1.4586135",
+          "disclosed": "2018-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "London Drugs",
+      "aliases": [],
+      "website": "londondrugs.com",
+      "breaches": [
+        {
+          "title": "2024 LockBit ransomware attack",
+          "date": "2024-04",
+          "affected": "Employees; no customer data, London Drugs said",
+          "categories": [
+            "Employee personal information",
+            "Store closures"
+          ],
+          "description": "On 28 April 2024 a cyberattack forced London Drugs to close all its 79 stores in western Canada for about a week. The LockBit gang demanded $25 million and, when the chain refused, leaked files it said came from head office. London Drugs said employee data may have been included.",
+          "source_name": "The Register",
+          "source_url": "https://www.theregister.com/2024/05/22/london_drugs_ransomware/",
+          "disclosed": "2024-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Nova Scotia Power",
+      "aliases": [
+        "Emera"
+      ],
+      "website": "nspower.ca",
+      "breaches": [
+        {
+          "title": "2025 ransomware attack on a power company",
+          "date": "2025-03",
+          "affected": "About 280,000 customers",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Email addresses",
+            "Social Insurance numbers",
+            "Driver’s license numbers",
+            "Bank account numbers",
+            "Power usage and billing history"
+          ],
+          "description": "Hackers were inside Nova Scotia Power’s network from March 2025 and took customer data before the company found the attack in late April. It said the power grid was not affected, and that it did not pay a ransom, after which the data was published.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/nova-scotia-power-confirms-ransomware-attack-280k-notified-of-data-breach/",
+          "disclosed": "2025-04",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Sobeys",
+      "aliases": [
+        "Empire Company",
+        "Safeway Canada",
+        "IGA",
+        "FreshCo"
+      ],
+      "website": "sobeys.com",
+      "breaches": [
+        {
+          "title": "2022 ransomware attack on a supermarket chain",
+          "date": "2022-11",
+          "affected": "Sobeys gave no total",
+          "categories": [
+            "Pharmacy and store systems outage",
+            "Some employee data"
+          ],
+          "description": "In November 2022 ransomware hit Sobeys, Canada’s second-largest grocer, disrupting pharmacies and stores across the country for days. Its owner Empire Company put the cost at about C$25 million.",
+          "source_name": "BleepingComputer",
+          "source_url": "https://www.bleepingcomputer.com/news/security/canadian-food-retail-giant-sobeys-hit-by-black-basta-ransomware/",
+          "disclosed": "2022-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Tietoevry",
+      "aliases": [
+        "Tieto",
+        "Tietoevry Sweden"
+      ],
+      "website": "tietoevry.com",
+      "breaches": [
+        {
+          "title": "2024 Akira ransomware attack on a cloud provider",
+          "date": "2024-01",
+          "affected": "Dozens of Swedish customers, including government agencies and shops",
+          "categories": [
+            "Service outage"
+          ],
+          "description": "On 19 January 2024 the Akira ransomware gang hit one of Tietoevry’s data centres in Sweden, taking down services for customers such as the government HR service, cinemas, shops and hospitals for days. Tietoevry, a Finnish IT company, said the attack was limited to one part of its Swedish infrastructure.",
+          "source_name": "Reuters",
+          "source_url": "https://www.reuters.com/technology/cybersecurity/finnish-it-company-tietoevry-hit-by-ransomware-attack-2024-01-21/",
+          "disclosed": "2024-01",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Mango",
+      "aliases": [],
+      "website": "mango.com",
+      "breaches": [
+        {
+          "title": "2025 theft of marketing contact data through a supplier",
+          "date": "2025-10",
+          "timing_unclear": true,
+          "affected": "Mango gave no total",
+          "categories": [
+            "First names",
+            "Country and postcode",
+            "Email addresses",
+            "Phone numbers"
+          ],
+          "description": "In 2025 Mango, the Spanish fashion chain, told customers that one of its outside marketing suppliers had been breached and that contact details used for marketing campaigns had been taken. It said bank details, passwords and ID documents were not affected and that its own systems were not breached.",
+          "source_name": "Security Affairs",
+          "source_url": "https://securityaffairs.com/183435/data-breach/spanish-fashion-retailer-mango-disclosed-a-data-breach.html",
+          "disclosed": "2025-10",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "1&1",
+      "aliases": [
+        "1&1 Telecom",
+        "United Internet"
+      ],
+      "website": "1und1.de",
+      "breaches": [
+        {
+          "title": "Customer data given out to callers who knew only a name and birth date",
+          "date": "2018-12",
+          "timing_unclear": true,
+          "affected": "1&1 gave no total",
+          "categories": [
+            "Customer account details",
+            "Phone numbers"
+          ],
+          "description": "Germany’s federal data protection regulator found that callers to 1&1’s customer service could get extensive customer information just by giving a customer’s name and date of birth. The case came to light after a caller obtained a former partner’s new phone number.",
+          "source_name": "German Federal Data Protection Commissioner",
+          "source_url": "https://www.bfdi.bund.de/SharedDocs/Pressemitteilungen/EN/2019/30_BfDIverh%C3%A4ngtGeldbu%C3%9Fe1u1.html",
+          "disclosed": "2019-12",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "The German data protection regulator fined 1&1 €9.55 million.",
+              "year": 2019
+            },
+            {
+              "kind": "court",
+              "text": "A court in Bonn cut the fine to €900,000.",
+              "year": 2020
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Darty",
+      "aliases": [
+        "Fnac Darty"
+      ],
+      "website": "darty.com",
+      "breaches": [
+        {
+          "title": "Customer service requests left open online",
+          "date": "2017-04",
+          "timing_unclear": true,
+          "affected": "About 912,938 customer service requests",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Email addresses",
+            "Phone numbers",
+            "Order details"
+          ],
+          "description": "France’s data protection regulator found that a flaw in an online form used by Darty, the electronics retailer, let anyone view about 912,938 customer service requests, with customers’ contact details and orders, just by changing a web address. Darty was told in 2017 but did not fix it in time.",
+          "source_name": "Soulier Avocats",
+          "source_url": "https://www.soulier-avocats.com/en/data-security-darty-sanctioned-by-the-french-data-protection-authority/",
+          "disclosed": "2018-02",
+          "outcomes": [
+            {
+              "kind": "fine",
+              "text": "France’s CNIL fined Darty €100,000.",
+              "year": 2018
+            }
+          ],
+          "status": "confirmed",
+          "statement": null
+        }
+      ]
+    },
+    {
+      "name": "Dymocks",
+      "aliases": [],
+      "website": "dymocks.com.au",
+      "breaches": [
+        {
+          "title": "2023 leak of bookshop customer data",
+          "date": "2023-09",
+          "timing_unclear": true,
+          "affected": "About 836,000 customer records matched in the leak",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Dates of birth",
+            "Home addresses",
+            "Phone numbers",
+            "Gender"
+          ],
+          "description": "In September 2023 Dymocks, Australia’s biggest bookshop chain, said customer data had been found on the dark web, likely from an outside partner, and warned customers to watch for scams. It said it did not store card details.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/bookstore-chain-dymocks-discloses-data-breach-possibly-impacting-800k-customers/",
+          "disclosed": "2023-09",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "iiNet",
+      "aliases": [
+        "TPG Telecom"
+      ],
+      "website": "iinet.net.au",
+      "breaches": [
+        {
+          "title": "2025 theft of customer contact list with an employee login",
+          "date": "2025-08",
+          "affected": "About 280,000 active email addresses and 20,000 landline numbers",
+          "categories": [
+            "Email addresses",
+            "Landline phone numbers",
+            "Usernames",
+            "Home addresses (some)"
+          ],
+          "description": "In August 2025 TPG Telecom said someone had used an employee’s stolen login to get into iiNet’s order management system and extract lists of customer email addresses and phone numbers. It said no ID documents or bank details were taken.",
+          "source_name": "iiNet",
+          "source_url": "https://help.iinet.net.au/information-on-cyber-incident",
+          "disclosed": "2025-08",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Three UK",
+      "aliases": [
+        "Three",
+        "Hutchison 3G UK"
+      ],
+      "website": "three.co.uk",
+      "breaches": [
+        {
+          "title": "2016 phone upgrade fraud using staff logins",
+          "date": "2016-11",
+          "affected": "About 133,827 customers’ data accessed, by Three’s first count",
+          "categories": [
+            "Names",
+            "Home addresses",
+            "Phone numbers",
+            "Dates of birth"
+          ],
+          "description": "In November 2016 Three UK said criminals had used an employee login to get into its upgrade system, look up about 133,000 customers and order new phones in their names to steal. It said bank details were not accessed. Police arrested three men.",
+          "source_name": "SecurityWeek",
+          "source_url": "https://www.securityweek.com/details-133000-three-customers-stolen-hackers/",
+          "disclosed": "2016-11",
+          "status": "confirmed",
+          "statement": null,
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "name": "Wonga",
+      "aliases": [],
+      "website": "wonga.com",
+      "breaches": [
+        {
+          "title": "2017 theft of payday loan customer data",
+          "date": "2017-04",
+          "affected": "About 245,000 customers in the UK and 25,000 in Poland",
+          "categories": [
+            "Names",
+            "Email addresses",
+            "Home addresses",
+            "Phone numbers",
+            "Bank account numbers and sort codes",
+            "Partial card numbers",
+            "Account balances"
+          ],
+          "description": "In April 2017 Wonga, the UK payday lender, said someone had got illegal access to the data of up to 245,000 customers in the UK and about 25,000 in Poland. Wonga collapsed into administration the following year.",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2017/04/10/pay-day-loan-firm-wonga-suffers-data-breach-affecting-up-to-270000/",
+          "disclosed": "2017-04",
+          "status": "confirmed",
+          "statement": null,
           "outcomes": []
         }
       ]
