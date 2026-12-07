@@ -8,115 +8,64 @@ import json, math, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COUNT = len(json.loads((ROOT / "data" / "breaches.json").read_text(encoding="utf-8"))["companies"])
-V = "1"  # bump to refresh cached auth.css / auth.js
+V = "2"  # bump to refresh cached auth.css / auth.js
 
-# ---------- the illustration: an isometric records vault watched over by a shield ----------
-S = 34                      # cube edge in px
-C30, S30 = math.cos(math.pi / 6), 0.5
-OX, OY = 300, 330           # origin of the iso grid on the 600x640 canvas
+# ---------- the illustration: flat characters keeping watch (shield, magnifier blob, yellow friend, padlock) ----------
+INK, BLUE, PINK, YELLOW, WHITE = "#14172B", "#105BFF", "#FF80B5", "#FFC83D", "#FFFFFF"
 
-def pt(x, y, z):
-    return (OX + (x - y) * C30 * S, OY + (x + y) * S30 * S - z * S)
-
-def poly(points, fill, extra=""):
-    d = " ".join("%.1f,%.1f" % pt(*p) for p in points)
-    return '<polygon points="%s" fill="%s"%s/>' % (d, fill, extra)
-
-def box(x, y, z, w, d, h, top, left, right, edge="#ffffff", edge_op=".22", cls=""):
-    """An axis-aligned box from (x,y,z) of size w*d*h. Only the three visible faces are drawn."""
-    t = [(x, y, z + h), (x + w, y, z + h), (x + w, y + d, z + h), (x, y + d, z + h)]
-    l = [(x, y + d, z), (x + w, y + d, z), (x + w, y + d, z + h), (x, y + d, z + h)]
-    r = [(x + w, y, z), (x + w, y + d, z), (x + w, y + d, z + h), (x + w, y, z + h)]
-    g = '<g%s>' % (' class="%s"' % cls if cls else "")
-    g += poly(l, left) + poly(r, right) + poly(t, top)
-    # a hairline on the top edges catches the light
-    e = " ".join("%.1f,%.1f" % pt(*p) for p in [t[3], t[0], t[1]])
-    g += '<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%s" stroke-width="1"/>' % (e, edge, edge_op)
-    return g + "</g>"
+def eye(cx, cy, r, pr, n, look=-0.6, lid=INK):
+    """An eye that can follow the pointer (.pupil moves up to data-m units) and close (.lid shows)."""
+    m = round(r - pr - 2, 1)
+    return ('<g class="eye b%d" data-m="%s">'
+            '<g class="open"><ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>'
+            '<g class="pupil" transform="translate(%.1f 0)"><circle cx="%s" cy="%s" r="%s" fill="%s"/>'
+            '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g></g>'
+            '<path class="lid" d="M%.1f %.1f Q %s %.1f %.1f %.1f" fill="none" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+            '</g>') % (n, m, cx, cy, r, round(r * 1.1, 1), WHITE, m * look, cx, cy, pr, INK,
+                       cx + pr * .35, cy - pr * .35, max(1.6, pr * .3), WHITE,
+                       cx - r * .75, cy, cx, cy + r * .55, cx + r * .75, cy, lid, max(3, r * .22))
 
 def art():
-    out = []
-    out.append('''<svg class="art-svg" viewBox="0 0 600 640" role="img" aria-labelledby="art-t" focusable="false">
-<title id="art-t">A stack of record blocks with one pink block lifted out, watched by a shield with eyes</title>
-<defs>
- <radialGradient id="glow" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#3D6BFF" stop-opacity=".55"/><stop offset=".55" stop-color="#2440B8" stop-opacity=".12"/><stop offset="1" stop-color="#0D1023" stop-opacity="0"/></radialGradient>
- <radialGradient id="pinkglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF80B5" stop-opacity=".55"/><stop offset="1" stop-color="#FF80B5" stop-opacity="0"/></radialGradient>
- <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5FF"/></linearGradient>
- <linearGradient id="shieldrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA2FF"/><stop offset="1" stop-color="#105BFF"/></linearGradient>
- <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF80B5" stop-opacity=".0"/><stop offset="1" stop-color="#FF80B5" stop-opacity=".35"/></linearGradient>
- <pattern id="dots" width="22" height="12.7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8FA6FF" fill-opacity=".18"/></pattern>
-</defs>
-<rect width="600" height="640" fill="url(#dots)"/>
-<ellipse cx="300" cy="250" rx="320" ry="260" fill="url(#glow)"/>''')
-    # the floor slab
-    out.append(box(-2.6, -2.6, -0.6, 5.2, 5.2, 0.6, "#1B2252", "#121637", "#0F1330", "#7FA2FF", ".35"))
-    # the records: columns of data blocks, like a city of filed reports
-    heights = {(0, 0): 5, (1, 0): 4, (2, 0): 3,
-               (0, 1): 4, (1, 1): 3, (2, 1): 2,
-               (0, 2): 3, (1, 2): 2, (2, 2): 1}
-    lifted = (1, 0)  # this column's top block is the breach: lifted out and glowing pink
-    pal = [("#DCE6FF", "#1F63FF", "#0B3BB0"), ("#CFDCFF", "#1A5CF5", "#0A37A6"), ("#E8EEFF", "#2468FF", "#0C3DB6")]
-    cells = sorted(heights, key=lambda c: (c[0] + c[1], c[0]))
-    for (cx, cy) in cells:
-        h = heights[(cx, cy)]
-        x, y = cx - 1.5 + 0.03, cy - 1.5 + 0.03
-        top, left, right = pal[(cx * 3 + cy) % 3]
-        if (cx, cy) == lifted:
-            out.append(box(x, y, 0, 0.94, 0.94, h - 1, top, left, right))
-            # dashed outline of the empty slot the pink block came from
-            z = h - 1
-            slot = [(x, y, z + 1), (x + .94, y, z + 1), (x + .94, y + .94, z + 1), (x, y + .94, z + 1)]
-            out.append('<polygon class="slot" points="%s" fill="none" stroke="#FF80B5" stroke-width="1.4" stroke-dasharray="4 4"/>'
-                       % " ".join("%.1f,%.1f" % pt(*p) for p in slot))
-            # thin seams between the stacked blocks in this column
-        else:
-            out.append(box(x, y, 0, 0.94, 0.94, h, top, left, right))
-        for k in range(1, h if (cx, cy) != lifted else h - 1):
-            a, b = pt(x, y + .94, k), pt(x + .94, y + .94, k)
-            c = pt(x + .94, y, k)
-            out.append('<polyline points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="none" stroke="#0D1023" stroke-opacity=".28" stroke-width="1"/>' % (a + b + c))
-    # the lifted pink block, floating with a soft beam beneath it
-    x, y = lifted[0] - 1.5 + 0.03, lifted[1] - 1.5 + 0.03
-    bx, by = pt(x + .42, y + .42, heights[lifted])
-    out.append('<polygon class="beam" points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="url(#beam)"/>'
-               % (bx - 26, by - 4, bx + 26, by - 4, bx + 12, by - 120, bx - 12, by - 120))
-    out.append('<g class="float-pink"><ellipse cx="%.1f" cy="%.1f" rx="70" ry="70" fill="url(#pinkglow)"/>' % (bx, by - 150))
-    out.append(box(x, y, heights[lifted] + 3.3, 0.94, 0.94, 1, "#FFE8F1", "#FF80B5", "#E35A95", "#ffffff", ".6"))
-    out.append("</g>")
-    # a floating record card, tied to the pink block
-    out.append('''<g class="float-card">
- <path d="M%.1f %.1fC %.1f %.1f %.1f %.1f %.1f %.1f" fill="none" stroke="#FF80B5" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
- <rect x="392" y="58" width="168" height="74" rx="14" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".18"/>
- <circle cx="412" cy="80" r="5" fill="#FF80B5"/>
- <rect x="424" y="76" width="70" height="8" rx="4" fill="#FFFFFF" fill-opacity=".8"/>
- <rect x="408" y="96" width="132" height="6" rx="3" fill="#FFFFFF" fill-opacity=".28"/>
- <rect x="408" y="110" width="96" height="6" rx="3" fill="#FFFFFF" fill-opacity=".28"/>
-</g>''' % (bx + 26, by - 168, bx + 80, by - 190, 360, 120, 392, 100))
-    # small drifting cubes and rings for depth
-    for (gx, gy, s, cls, col) in [(120, 120, .45, "drift a", ("#C9D8FF", "#2A6BFF", "#0D44C4")),
-                                  (510, 300, .35, "drift b", ("#E3ECFF", "#105BFF", "#0B3BB0")),
-                                  (80, 360, .3, "drift c", ("#FFE8F1", "#FF80B5", "#E35A95"))]:
-        out.append('<g transform="translate(%d %d) scale(%.2f) translate(-300 -330)"><g class="%s">%s</g></g>'
-                   % (gx, gy, s, cls, box(0, 0, 0, 1, 1, 1, *col)))
-    out.append('<circle class="drift b" cx="470" cy="190" r="9" fill="none" stroke="#8FA6FF" stroke-opacity=".5" stroke-width="1.5"/>')
-    out.append('<circle class="drift a" cx="150" cy="250" r="5" fill="#FF80B5" fill-opacity=".8"/>')
-    # the mascot: a shield on watch, eyes on the lifted block (they follow the pointer when allowed)
-    out.append('''<g class="mascot" transform="translate(120 360)">
- <ellipse cx="62" cy="214" rx="64" ry="12" fill="#05071A" fill-opacity=".55"/>
- <path d="M62 6 C 92 22 112 24 124 26 C 124 110 108 170 62 202 C 16 170 0 110 0 26 C 12 24 32 22 62 6 Z" fill="url(#shieldrim)"/>
- <path d="M62 18 C 88 31 104 34 113 35 C 112 108 98 160 62 188 C 26 160 12 108 11 35 C 20 34 36 31 62 18 Z" fill="url(#shield)"/>
- <path d="M24 44 C 34 42 46 38 58 31" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/>
- <g class="eyes">
-  <ellipse cx="42" cy="92" rx="15" ry="18" fill="#FFFFFF" stroke="#14172B" stroke-opacity=".12"/>
-  <ellipse cx="82" cy="92" rx="15" ry="18" fill="#FFFFFF" stroke="#14172B" stroke-opacity=".12"/>
-  <g class="pupils"><circle cx="47" cy="86" r="7.5" fill="#14172B"/><circle cx="87" cy="86" r="7.5" fill="#14172B"/>
-  <circle cx="49.5" cy="83.5" r="2.2" fill="#FFFFFF"/><circle cx="89.5" cy="83.5" r="2.2" fill="#FFFFFF"/></g>
+    return '''<svg class="art-svg" viewBox="0 70 600 450" role="img" aria-labelledby="art-t" focusable="false">
+<title id="art-t">A blue shield, a pink blob with a magnifying glass, a yellow friend and a small padlock, keeping watch</title>
+<path d="M92 92 l26 62 l9 -25 l25 -9 z" fill="''' + INK + '''"/>
+<path class="spark s1" d="M500 96 q4 18 22 22 q-18 4 -22 22 q-4 -18 -22 -22 q18 -4 22 -22z" fill="''' + PINK + '''"/>
+<path class="spark s2" d="M70 300 q3 12 15 15 q-12 3 -15 15 q-3 -12 -15 -15 q12 -3 15 -15z" fill="''' + BLUE + '''"/>
+<circle cx="450" cy="200" r="9" fill="none" stroke="''' + INK + '''" stroke-width="4"/>
+
+<g class="ch c-yellow">
+ <rect x="392" y="300" width="138" height="250" rx="40" fill="''' + YELLOW + '''"/>
+ ''' + eye(438, 360, 14, 6.5, 3) + eye(486, 360, 14, 6.5, 3) + '''
+ <path d="M448 402 h30" stroke="''' + INK + '''" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<g class="ch c-shield">
+ <rect x="258" y="440" width="22" height="90" rx="8" fill="''' + BLUE + '''"/>
+ <rect x="326" y="440" width="22" height="90" rx="8" fill="''' + BLUE + '''"/>
+ <path d="M302 88 C352 114 392 120 414 122 L414 290 C414 368 366 420 302 456 C238 420 190 368 190 290 L190 122 C212 120 252 114 302 88 Z" fill="''' + BLUE + '''"/>
+ <path d="M302 126 C340 146 368 151 384 152 L384 288 C384 350 349 392 302 420 C255 392 220 350 220 288 L220 152 C236 151 264 146 302 126 Z" fill="none" stroke="''' + WHITE + '''" stroke-opacity=".28" stroke-width="5"/>
+ ''' + eye(268, 238, 30, 13, 1) + eye(338, 238, 30, 13, 1) + '''
+ <path class="mouth" d="M282 312 Q 302 334 322 312" fill="none" stroke="''' + INK + '''" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g class="ch c-pink">
+ <path d="M18 540 A 128 128 0 0 1 274 540 Z" fill="''' + PINK + '''"/>
+ ''' + eye(112, 470, 16, 7, 2) + eye(168, 470, 16, 7, 2) + '''
+ <ellipse cx="140" cy="508" rx="11" ry="9" fill="''' + INK + '''"/>
+ <g class="lens">
+  <path d="M232 474 L268 438" stroke="''' + INK + '''" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="292" cy="414" r="36" fill="''' + WHITE + '''" fill-opacity=".55" stroke="''' + INK + '''" stroke-width="10"/>
+  <path d="M272 402 a22 22 0 0 1 16 -14" fill="none" stroke="''' + WHITE + '''" stroke-width="5" stroke-linecap="round"/>
  </g>
- <path d="M48 132 Q 62 142 76 132" fill="none" stroke="#14172B" stroke-width="4" stroke-linecap="round"/>
- <circle cx="104" cy="16" r="11" fill="#FF80B5" stroke="#0D1023" stroke-width="3"/>
-</g>''')
-    out.append("</svg>")
-    return "\n".join(out)
+</g>
+
+<g class="ch c-lock">
+ <path d="M488 446 V420 a30 30 0 0 1 60 0 V446" fill="none" stroke="#9AA2BE" stroke-width="12"/>
+ <rect x="470" y="440" width="96" height="100" rx="18" fill="''' + INK + '''"/>
+ ''' + eye(502, 478, 11, 5, 4, lid=WHITE) + eye(534, 478, 11, 5, 4, lid=WHITE) + '''
+ <path d="M510 504 Q 518 512 526 504" fill="none" stroke="''' + WHITE + '''" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>'''
 
 ART = art()
 
@@ -231,7 +180,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>{title} – Has it been Breached?</title>
-<meta name="theme-color" content="#F7F7F9">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -257,11 +206,11 @@ TEMPLATE = '''<!DOCTYPE html>
   <p class="auth-foot"><a href="privacy.html">Privacy</a><span aria-hidden="true">·</span><a href="terms.html">Terms</a><span aria-hidden="true">·</span><a href="contact.html">Help</a></p>
  </main>
  <aside class="auth-art" aria-label="About Has it been Breached?">
-  <div class="art-stage">{art}</div>
   <div class="art-copy">
    <p class="tagline">Know what happened.<br><em>Stay one step ahead.</em></p>
    <p class="art-sub">{count} companies on record, each breach linked to its source.</p>
   </div>
+  <div class="art-stage">{art}</div>
  </aside>
 </div>
 </body>

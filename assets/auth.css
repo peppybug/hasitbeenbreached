@@ -4,10 +4,9 @@
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
- --bg:#F7F7F9;--surface:#FFFFFF;--ink:#14172B;--muted:#555A72;--faint:#8A8FA6;--line:#DCDEE6;--line-strong:#C3C6D2;
+ --bg:#FFFFFF;--surface:#FFFFFF;--ink:#14172B;--muted:#555A72;--faint:#8A8FA6;--line:#DCDEE6;--line-strong:#C3C6D2;
  --accent:#105BFF;--accent-dark:#0B47D1;--accent-soft:rgba(16,91,255,.14);
  --pink:#FF80B5;--err:#B3261E;--err-soft:#FDECEA;--ok:#146C2E;--ok-soft:#E7F4EA;
- --night:#0D1023;--night-2:#161B3D;
  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
  --ease:cubic-bezier(.2,.7,.2,1);
@@ -143,43 +142,43 @@ h1{font:700 clamp(2rem,3.4vw,2.6rem)/1.08 var(--display);letter-spacing:-.035em;
 .acct-actions{display:flex;gap:12px;margin-top:22px}
 .acct-actions>*{flex:1}
 
-/* the illustration panel */
-.auth-art{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:#fff;display:flex;flex-direction:column;
- background:linear-gradient(170deg,var(--night-2),var(--night) 65%)}
-.art-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:40px 40px 0}
-.art-svg{width:min(100%,600px);height:auto;max-height:100%;overflow:visible}
-.art-copy{position:relative;padding:0 clamp(32px,5vw,64px) clamp(36px,6vh,64px)}
-.tagline{margin:0 0 12px;font:700 clamp(1.9rem,3vw,2.75rem)/1.06 var(--display);letter-spacing:-.035em}
-.tagline em{font-style:normal;color:var(--pink)}
-.art-sub{margin:0;color:rgba(255,255,255,.62);font-size:.98rem;max-width:34ch}
+/* the illustration panel: a light rounded card with flat characters standing on its bottom edge */
+.auth-art{position:sticky;top:16px;height:calc(100vh - 32px);height:calc(100dvh - 32px);margin:16px 16px 16px 0;border-radius:28px;overflow:hidden;
+ background:#ECECF0;color:var(--ink);display:flex;flex-direction:column}
+.art-copy{padding:clamp(36px,6vh,64px) clamp(32px,4.5vw,60px) 0}
+.tagline{margin:0 0 12px;font:700 clamp(2rem,3.2vw,3rem)/1.04 var(--display);letter-spacing:-.04em}
+.tagline em{font-style:normal;color:var(--accent)}
+.art-sub{margin:0;color:var(--muted);font-size:1rem;max-width:34ch}
+.art-stage{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:24px 24px 0}
+.art-svg{display:block;width:min(100%,700px);height:auto;max-height:100%}
 
-/* motion: floating pieces and a living mascot */
-.float-pink{animation:bob 5.5s ease-in-out infinite}
-.float-card{animation:bob 7s ease-in-out -2s infinite}
-.drift.a{animation:bob 6s ease-in-out -1s infinite}
-.drift.b{animation:bob 8s ease-in-out -3s infinite}
-.drift.c{animation:bob 7s ease-in-out -5s infinite}
-.beam{animation:beam 5.5s ease-in-out infinite}
-.slot{animation:dash 1.6s linear infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes beam{0%,100%{opacity:.7}50%{opacity:1}}
-@keyframes dash{to{stroke-dashoffset:-16}}
-.drift{transform-box:fill-box}
-.mascot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite;transition:transform .25s var(--ease)}
-.pupils{transition:transform .12s linear}
-@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.auth-art.shy .eyes{animation:none;transform:scaleY(.08)}
-.auth-art.peek .eyes{animation:none;transform:scaleY(.55)}
+/* motion: the characters breathe and blink, look at the pointer, and close their eyes while you type a password */
+.ch{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4.8s ease-in-out infinite}
+.c-pink{animation-delay:-1.2s}.c-yellow{animation-delay:-2.6s}.c-lock{animation-delay:-3.4s;animation-duration:3.6s}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+.lens{transform-box:view-box;transform-origin:232px 474px;animation:scan 5s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+.spark.s2{animation-delay:-1.6s}
+@keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+.eye .open{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;transition:transform .2s var(--ease)}
+.eye.b2 .open{animation-delay:-1.9s}.eye.b3 .open{animation-delay:-3.1s;animation-duration:6.5s}.eye.b4 .open{animation-delay:-.7s;animation-duration:4.5s}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+.pupil{transition:transform .14s linear}
+.lid{opacity:0;transition:opacity .15s}
+.auth-art.shy .eye .open{animation:none;transform:scaleY(0)}
+.auth-art.shy .lid{opacity:1}
+.auth-art.peek .eye .open{animation:none;transform:scaleY(.5)}
 
 @media (max-width:960px){
  .auth-shell{grid-template-columns:1fr}
  .auth-main{min-height:auto;padding:20px 20px 28px}
  .auth-card{padding:36px 0 28px}
- .auth-art{position:relative;height:auto;min-height:0}
- .art-stage{padding:24px 16px 8px}
- .art-svg{width:min(100%,360px)}
- .art-copy{padding:8px 24px 36px;text-align:center}
+ .auth-art{position:relative;top:0;height:auto;margin:0 12px 12px;border-radius:24px}
+ .art-copy{padding:32px 24px 0;text-align:center}
  .art-sub{margin:0 auto}
+ .art-stage{padding:20px 12px 0}
+ .art-svg{width:min(100%,420px)}
 }
 @media (max-width:400px){.logo span{display:none}.acct-actions{flex-direction:column}.acct-facts div{grid-template-columns:1fr;gap:2px}}
 @media (prefers-reduced-motion:reduce){

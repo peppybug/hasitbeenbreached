@@ -157,17 +157,19 @@
   function wireMascot() {
     document.addEventListener("focusin", mascotMood);
     document.addEventListener("focusout", function () { setTimeout(mascotMood, 0); });
-    var pupils = $(".pupils"), eyes = $(".eyes");
-    if (!pupils || reduce) return;
+    var eyes = $$(".eye");
+    if (!eyes.length || reduce) return;
     var raf = 0, last = null;
     window.addEventListener("pointermove", function (e) {
       last = e; if (raf) return;
       raf = requestAnimationFrame(function () {
         raf = 0;
-        var r = eyes.getBoundingClientRect(); if (!r.width) return;
-        var dx = last.clientX - (r.left + r.width / 2), dy = last.clientY - (r.top + r.height / 2);
-        var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 260);
-        pupils.setAttribute("transform", "translate(" + (dx / d * 6 * k - 5).toFixed(1) + " " + (dy / d * 7 * k + 6).toFixed(1) + ")");
+        eyes.forEach(function (eye) {
+          var r = eye.getBoundingClientRect(); if (!r.width) return;
+          var dx = last.clientX - (r.left + r.width / 2), dy = last.clientY - (r.top + r.height / 2);
+          var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 220), m = parseFloat(eye.getAttribute("data-m")) || 0;
+          eye.querySelector(".pupil").setAttribute("transform", "translate(" + (dx / d * m * k).toFixed(1) + " " + (dy / d * m * k).toFixed(1) + ")");
+        });
       });
     }, { passive: true });
   }
