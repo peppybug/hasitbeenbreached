@@ -106,3 +106,14 @@ section.log-month{margin:0 0 36px;padding:0;border-top:0}
 .log-entry h3{font-size:1.2rem;margin:0 0 8px}
 .log-entry ul{margin:0;padding-left:1.2em}
 .log-entry li{margin:4px 0}
+
+/* account link in the header, and the Save button on company pages */
+header.site nav a.nav-account{display:inline-flex;align-items:center;gap:8px}
+header.site nav a.nav-account.in{color:var(--ink)}
+.av{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font:700 .8rem/1 var(--display);text-transform:uppercase}
+@media(max-width:560px){.nav-account-label{display:none}}
+.co-save{margin:16px 0 24px}
+.save-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.btn.save-btn.saved{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft)}
+.save-btn.saved svg{fill:currentColor}
+.btn.save-btn.busy{opacity:.7;cursor:progress}

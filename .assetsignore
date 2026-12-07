@@ -12,3 +12,4 @@ wrangler.jsonc
 .nojekyll
 .gitignore
 extension
+supabase

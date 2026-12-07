@@ -8,88 +8,154 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Your account – Has it been Breached?</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F0F0F0">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/auth.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=3">
 <script src="assets/vendor/supabase.js" defer></script>
-<script src="assets/auth.js?v=2" defer></script>
+<script src="assets/sb.js?v=3" defer></script>
+<script src="assets/account.js?v=3" defer></script>
 </head>
-<body class="auth" data-page="account">
-<div class="auth-shell">
- <main class="auth-main" id="main">
-  <div class="auth-top">
-   <a class="logo" href="./" aria-label="Has it been Breached? home"><i aria-hidden="true">?</i><span>Has it been Breached?</span></a>
-   <a class="back" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back to search</a>
+<body class="dash-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="logo" href="./" aria-label="Has it been Breached? home"><i aria-hidden="true">?</i><span>Has it been Breached?</span></a>
+  <nav aria-label="Main"><ul>
+    <li class="hide-sm"><a href="companies.html">All companies</a></li>
+    <li class="hide-sm"><a href="about.html">About</a></li>
+    <li><a class="nav-account" href="account.html" aria-current="page"><span class="av" aria-hidden="true" data-initial>?</span><span>Your account</span></a></li>
+    <li><a class="btn sm" href="./#search">Search</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main" class="dash"><div class="wrap">
+ <p class="checking" id="dash-wait">Loading your account…</p>
+ <div class="dash-error" id="dash-error" role="alert" hidden></div>
+
+ <div id="dash" hidden>
+  <div class="dash-head">
+   <h1>Hi <span data-first>there</span></h1>
+   <p class="dash-lead">Keep track of the companies that have your data. Records checked 7 December 2026.</p>
   </div>
-  <div class="auth-card">
-   <h1>Your account</h1>
-   <p class="lead">You’re signed in.</p>
-   <div class="config-warn" hidden role="alert">Sign-in isn’t available right now. Please try again later.</div>
-   <p class="checking" id="acct-wait">Loading your account…</p>
-<div class="acct" id="acct" hidden>
- <div class="alert ok" role="status" hidden></div>
- <dl class="acct-facts">
-  <div><dt>Name</dt><dd data-name>—</dd></div>
-  <div><dt>Email</dt><dd data-email>—</dd></div>
-  <div><dt>Member since</dt><dd data-since>—</dd></div>
- </dl>
- <p class="muted">Accounts are new, so there isn’t anything else here yet. Search works the same whether you’re signed in or not.</p>
- <div class="acct-actions"><a class="btn-main as-link" href="./">Search companies</a><button type="button" class="btn-alt" id="signout"><span class="btn-label">Sign out</span><span class="spin" aria-hidden="true"></span></button></div>
-</div>
-<p class="switch"><a href="forgot-password.html">Change your password</a></p>
+
+  <div class="dash-tabs" role="tablist" aria-label="Account sections">
+   <button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="true">Watchlist <span class="pill" data-count>0</span></button>
+   <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
   </div>
-  <p class="auth-foot"><a href="privacy.html">Privacy</a><span aria-hidden="true">·</span><a href="terms.html">Terms</a><span aria-hidden="true">·</span><a href="contact.html">Help</a></p>
- </main>
- <aside class="auth-art" aria-label="About Has it been Breached?">
-  <div class="art-copy">
-   <p class="tagline">Know what happened.<br><em>Stay one step ahead.</em></p>
-   <p class="art-sub">500 companies on record, each breach linked to its source.</p>
+
+  <section class="panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch">
+   <div class="setup-warn" id="setup-warn" role="alert" hidden>Saving companies isn’t available yet. Please try again later.</div>
+
+   <dl class="stats">
+    <div class="stat"><dt>Watching</dt><dd data-stat="watched">0</dd><p data-sub="watched">companies</p></div>
+    <div class="stat"><dt>With breaches on record</dt><dd data-stat="breached">0</dd><p data-sub="breached">of your companies</p></div>
+    <div class="stat stat-high"><dt>High-risk data exposed</dt><dd data-stat="high">0</dd><p data-sub="high">companies</p></div>
+    <div class="stat"><dt>Most recent breach</dt><dd data-stat="latest" class="small">None</dd><p data-sub="latest">among your companies</p></div>
+   </dl>
+
+   <form class="add" id="add-form" novalidate autocomplete="off">
+    <label for="add-q">Add a company you use</label>
+    <div class="add-row">
+     <div class="combo">
+      <svg class="combo-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="add-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="add-list" aria-describedby="add-err" maxlength="100" placeholder="Name or website, like Dropbox or canva.com">
+      <ul id="add-list" class="combo-list" role="listbox" aria-label="Matching companies" hidden></ul>
+     </div>
+     <button class="btn" type="submit"><span class="btn-label">Add</span><span class="spin" aria-hidden="true"></span></button>
+    </div>
+    <p class="err" id="add-err" aria-live="polite"></p>
+   </form>
+
+   <div class="list-head" id="list-head" hidden>
+    <h2>Your companies</h2>
+    <label class="sort">Sort by <select id="sort">
+     <option value="latest">Latest breach</option>
+     <option value="most">Most breaches</option>
+     <option value="name">Name</option>
+     <option value="added">Recently added</option>
+    </select></label>
+   </div>
+   <ul class="watch" id="watch"></ul>
+
+   <div class="empty" id="empty" hidden>
+    <svg class="empty-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+ <path d="M14 150 A 74 74 0 0 1 162 150 Z" fill="#FF80B5"/>
+ <ellipse cx="66" cy="112" rx="11" ry="12" fill="#fff"/><ellipse cx="102" cy="112" rx="11" ry="12" fill="#fff"/>
+ <circle cx="70" cy="110" r="5" fill="#14172B"/><circle cx="106" cy="110" r="5" fill="#14172B"/>
+ <path d="M76 134 Q 84 140 92 134" fill="none" stroke="#14172B" stroke-width="4" stroke-linecap="round"/>
+ <path d="M136 120 L160 96" stroke="#14172B" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="178" cy="78" r="26" fill="#fff" fill-opacity=".7" stroke="#14172B" stroke-width="8"/>
+ <path d="M164 70 a15 15 0 0 1 11 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M30 30 q3 12 15 15 q-12 3 -15 15 q-3 -12 -15 -15 q12 -3 15 -15z" fill="#105BFF"/>
+</svg>
+    <h2>Start your watchlist</h2>
+    <p>Add the services you’ve given your data to. You’ll see their breach history side by side, and what was exposed.</p>
+    <p class="quick-label">Popular to start with</p>
+    <div class="quick" id="quick"><button type="button" class="chip" data-add="linkedin">+ LinkedIn</button><button type="button" class="chip" data-add="adobe">+ Adobe</button><button type="button" class="chip" data-add="dropbox">+ Dropbox</button><button type="button" class="chip" data-add="canva">+ Canva</button><button type="button" class="chip" data-add="facebook">+ Facebook</button><button type="button" class="chip" data-add="uber">+ Uber</button><button type="button" class="chip" data-add="discord">+ Discord</button><button type="button" class="chip" data-add="booking-com">+ Booking.com</button></div>
+   </div>
+  </section>
+
+  <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+   <div class="card">
+    <h2>Profile</h2>
+    <form id="name-form" class="row-form" novalidate>
+     <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" maxlength="80" aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+     <button class="btn ghost" type="submit"><span class="btn-label">Save name</span><span class="spin" aria-hidden="true"></span></button>
+    </form>
+    <dl class="facts">
+     <div><dt>Email</dt><dd data-email>—</dd></div>
+     <div><dt>Signs in with</dt><dd data-providers>—</dd></div>
+     <div><dt>Member since</dt><dd data-since>—</dd></div>
+    </dl>
+   </div>
+
+   <div class="card">
+    <h2 data-pw-title>Change password</h2>
+    <p class="card-note" data-pw-note>Use at least 10 characters. A short phrase works well.</p>
+    <form id="pw-form" novalidate>
+     <div class="two">
+      <div class="field"><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password" minlength="10" maxlength="72" aria-describedby="pw-err"><p class="err" id="pw-err"></p></div>
+      <div class="field"><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password" maxlength="72" aria-describedby="pw2-err"><p class="err" id="pw2-err"></p></div>
+     </div>
+     <button class="btn ghost" type="submit"><span class="btn-label">Save password</span><span class="spin" aria-hidden="true"></span></button>
+    </form>
+   </div>
+
+   <div class="card">
+    <h2>Sign out</h2>
+    <p class="card-note">Signing out everywhere also signs you out on your other phones and computers.</p>
+    <div class="btn-row">
+     <button class="btn ghost" type="button" id="signout"><span class="btn-label">Sign out</span><span class="spin" aria-hidden="true"></span></button>
+     <button class="btn ghost" type="button" id="signout-all"><span class="btn-label">Sign out everywhere</span><span class="spin" aria-hidden="true"></span></button>
+    </div>
+   </div>
+
+   <div class="card danger">
+    <h2>Delete account</h2>
+    <p class="card-note">This permanently deletes your account and your watchlist. It can’t be undone.</p>
+    <form id="del-form" novalidate>
+     <div class="field"><label for="del">Type DELETE to confirm</label><input id="del" type="text" autocomplete="off" spellcheck="false" maxlength="10" aria-describedby="del-err"><p class="err" id="del-err"></p></div>
+     <button class="btn danger-btn" type="submit"><span class="btn-label">Delete my account</span><span class="spin" aria-hidden="true"></span></button>
+    </form>
+   </div>
+  </section>
+ </div>
+
+ <div class="toast" id="toast" role="status" aria-live="polite" hidden><span data-msg></span><button type="button" class="toast-undo" hidden>Undo</button></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="./" aria-label="Has it been Breached? home"><i aria-hidden="true">?</i><span>Has it been Breached?</span></a><p class="tag">Before you trust them with your data, check their history.</p></div>
+    <div><h2>Product</h2><ul><li><a href="./#how">How it works</a></li><li><a href="companies.html">All companies</a></li><li><a href="./#faq">FAQ</a></li><li><a href="changelog.html">Changelog</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="sources.html">Data sources</a></li></ul></div>
+    <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
   </div>
-  <div class="art-stage"><svg class="art-svg" viewBox="0 70 600 450" role="img" aria-labelledby="art-t" focusable="false">
-<title id="art-t">A blue shield, a pink blob with a magnifying glass, a yellow friend and a small padlock, keeping watch</title>
-<path d="M92 92 l26 62 l9 -25 l25 -9 z" fill="#14172B"/>
-<path class="spark s1" d="M500 96 q4 18 22 22 q-18 4 -22 22 q-4 -18 -22 -22 q18 -4 22 -22z" fill="#FF80B5"/>
-<path class="spark s2" d="M70 300 q3 12 15 15 q-12 3 -15 15 q-3 -12 -15 -15 q12 -3 15 -15z" fill="#105BFF"/>
-<circle cx="450" cy="200" r="9" fill="none" stroke="#14172B" stroke-width="4"/>
-
-<g class="ch c-yellow">
- <rect x="392" y="300" width="138" height="250" rx="40" fill="#FFC83D"/>
- <g class="eye b3" data-m="5.5"><g class="open"><ellipse cx="438" cy="360" rx="14" ry="15.4" fill="#FFFFFF"/><g class="pupil" transform="translate(-3.3 0)"><circle cx="438" cy="360" r="6.5" fill="#14172B"/><circle cx="440.3" cy="357.7" r="1.9" fill="#FFFFFF"/></g></g><path class="lid" d="M427.5 360.0 Q 438 367.7 448.5 360.0" fill="none" stroke="#14172B" stroke-width="3.1" stroke-linecap="round"/></g><g class="eye b3" data-m="5.5"><g class="open"><ellipse cx="486" cy="360" rx="14" ry="15.4" fill="#FFFFFF"/><g class="pupil" transform="translate(-3.3 0)"><circle cx="486" cy="360" r="6.5" fill="#14172B"/><circle cx="488.3" cy="357.7" r="1.9" fill="#FFFFFF"/></g></g><path class="lid" d="M475.5 360.0 Q 486 367.7 496.5 360.0" fill="none" stroke="#14172B" stroke-width="3.1" stroke-linecap="round"/></g>
- <path d="M448 402 h30" stroke="#14172B" stroke-width="5" stroke-linecap="round"/>
-</g>
-
-<g class="ch c-shield">
- <rect x="258" y="440" width="22" height="90" rx="8" fill="#105BFF"/>
- <rect x="326" y="440" width="22" height="90" rx="8" fill="#105BFF"/>
- <path d="M302 88 C352 114 392 120 414 122 L414 290 C414 368 366 420 302 456 C238 420 190 368 190 290 L190 122 C212 120 252 114 302 88 Z" fill="#105BFF"/>
- <path d="M302 126 C340 146 368 151 384 152 L384 288 C384 350 349 392 302 420 C255 392 220 350 220 288 L220 152 C236 151 264 146 302 126 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="5"/>
- <g class="eye b1" data-m="15"><g class="open"><ellipse cx="268" cy="238" rx="30" ry="33.0" fill="#FFFFFF"/><g class="pupil" transform="translate(-9.0 0)"><circle cx="268" cy="238" r="13" fill="#14172B"/><circle cx="272.6" cy="233.4" r="3.9" fill="#FFFFFF"/></g></g><path class="lid" d="M245.5 238.0 Q 268 254.5 290.5 238.0" fill="none" stroke="#14172B" stroke-width="6.6" stroke-linecap="round"/></g><g class="eye b1" data-m="15"><g class="open"><ellipse cx="338" cy="238" rx="30" ry="33.0" fill="#FFFFFF"/><g class="pupil" transform="translate(-9.0 0)"><circle cx="338" cy="238" r="13" fill="#14172B"/><circle cx="342.6" cy="233.4" r="3.9" fill="#FFFFFF"/></g></g><path class="lid" d="M315.5 238.0 Q 338 254.5 360.5 238.0" fill="none" stroke="#14172B" stroke-width="6.6" stroke-linecap="round"/></g>
- <path class="mouth" d="M282 312 Q 302 334 322 312" fill="none" stroke="#14172B" stroke-width="7" stroke-linecap="round"/>
-</g>
-
-<g class="ch c-pink">
- <path d="M18 540 A 128 128 0 0 1 274 540 Z" fill="#FF80B5"/>
- <g class="eye b2" data-m="7"><g class="open"><ellipse cx="112" cy="470" rx="16" ry="17.6" fill="#FFFFFF"/><g class="pupil" transform="translate(-4.2 0)"><circle cx="112" cy="470" r="7" fill="#14172B"/><circle cx="114.5" cy="467.6" r="2.1" fill="#FFFFFF"/></g></g><path class="lid" d="M100.0 470.0 Q 112 478.8 124.0 470.0" fill="none" stroke="#14172B" stroke-width="3.5" stroke-linecap="round"/></g><g class="eye b2" data-m="7"><g class="open"><ellipse cx="168" cy="470" rx="16" ry="17.6" fill="#FFFFFF"/><g class="pupil" transform="translate(-4.2 0)"><circle cx="168" cy="470" r="7" fill="#14172B"/><circle cx="170.4" cy="467.6" r="2.1" fill="#FFFFFF"/></g></g><path class="lid" d="M156.0 470.0 Q 168 478.8 180.0 470.0" fill="none" stroke="#14172B" stroke-width="3.5" stroke-linecap="round"/></g>
- <ellipse cx="140" cy="508" rx="11" ry="9" fill="#14172B"/>
- <g class="lens">
-  <path d="M232 474 L268 438" stroke="#14172B" stroke-width="13" stroke-linecap="round"/>
-  <circle cx="292" cy="414" r="36" fill="#FFFFFF" fill-opacity=".55" stroke="#14172B" stroke-width="10"/>
-  <path d="M272 402 a22 22 0 0 1 16 -14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
- </g>
-</g>
-
-<g class="ch c-lock">
- <path d="M488 446 V420 a30 30 0 0 1 60 0 V446" fill="none" stroke="#9AA2BE" stroke-width="12"/>
- <rect x="470" y="440" width="96" height="100" rx="18" fill="#14172B"/>
- <g class="eye b4" data-m="4"><g class="open"><ellipse cx="502" cy="478" rx="11" ry="12.1" fill="#FFFFFF"/><g class="pupil" transform="translate(-2.4 0)"><circle cx="502" cy="478" r="5" fill="#14172B"/><circle cx="503.8" cy="476.2" r="1.6" fill="#FFFFFF"/></g></g><path class="lid" d="M493.8 478.0 Q 502 484.1 510.2 478.0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/></g><g class="eye b4" data-m="4"><g class="open"><ellipse cx="534" cy="478" rx="11" ry="12.1" fill="#FFFFFF"/><g class="pupil" transform="translate(-2.4 0)"><circle cx="534" cy="478" r="5" fill="#14172B"/><circle cx="535.8" cy="476.2" r="1.6" fill="#FFFFFF"/></g></g><path class="lid" d="M525.8 478.0 Q 534 484.1 542.2 478.0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/></g>
- <path d="M510 504 Q 518 512 526 504" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-</g>
-</svg></div>
- </aside>
-</div>
+  <p class="fine">© 2026 Has it been Breached? Records are based on public sources and may be incomplete or out of date. Not legal, financial or security advice.</p>
+</div></footer>
 </body>
 </html>

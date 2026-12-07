@@ -2,39 +2,15 @@
    The publishable key is meant to be public. Never put a secret or service_role key in this file. */
 (function () {
   "use strict";
-  var SUPABASE_URL = "https://tqgikyodvusrsulkagxn.supabase.co";
-  var SUPABASE_KEY = "sb_publishable_89PGSPffUtc4izXB3JrWnA_LBl2NRIl";
   var ORIGIN = location.origin;
   var page = document.body.getAttribute("data-page");
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // ---------- session storage that honours "Keep me signed in" ----------
-  function ls() { try { return window.localStorage; } catch (e) { return null; } }
-  function ss() { try { return window.sessionStorage; } catch (e) { return null; } }
-  function remember() { var l = ls(); try { return !l || l.getItem("hib-remember") !== "0"; } catch (e) { return true; } }
-  function setRemember(on) { var l = ls(); try { l && l.setItem("hib-remember", on ? "1" : "0"); } catch (e) {} }
-  var storage = {
-    getItem: function (k) {
-      try { var l = ls(), s = ss(); return (l && l.getItem(k)) || (s && s.getItem(k)) || null; } catch (e) { return null; }
-    },
-    setItem: function (k, v) {
-      // The code verifier must survive opening the email link in a new tab, so it always lives in localStorage.
-      var keep = remember() || /code-verifier$/.test(k);
-      try { var a = keep ? ls() : ss(), b = keep ? ss() : ls(); a && a.setItem(k, v); b && b.removeItem(k); } catch (e) {}
-    },
-    removeItem: function (k) { try { var l = ls(), s = ss(); l && l.removeItem(k); s && s.removeItem(k); } catch (e) {} }
-  };
-
-  var sb = null;
-  function client() {
-    if (sb) return sb;
-    if (!window.supabase || !window.supabase.createClient) return null;
-    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: storage, storageKey: "hib-auth" }
-    });
-    return sb;
-  }
+  var H = window.HIB || {};
+  var SUPABASE_URL = H.URL, SUPABASE_KEY = H.KEY;
+  var client = function () { return H.client ? H.client() : null; };
+  var setRemember = function (on) { if (H.setRemember) H.setRemember(on); };
 
   // ---------- messages people can act on ----------
   function friendly(err) {
@@ -177,7 +153,8 @@
   // ---------- helpers ----------
   function next() {
     var n = new URLSearchParams(location.search).get("next");
-    return n === "./" || /^[a-z0-9-]+\.html$/.test(n || "") ? n : "account.html";
+    // Only addresses on this site: the home page, an auth page, a company page, or the dashboard (optionally saving a company).
+    return /^(\.\/|[a-z-]+\.html|company\/[a-z0-9-]+\.html|account\.html\?add=[a-z0-9-]+)$/.test(n || "") ? n : "account.html";
   }
   function urlError() {
     var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
@@ -225,6 +202,8 @@
     if (q.get("confirmed")) alertBox(form, "Your email is confirmed. Sign in to continue.", "ok");
     if (q.get("reset")) alertBox(form, "Your password has been changed. Sign in with your new password.", "ok");
     if (q.get("signedout")) alertBox(form, "You’ve been signed out.", "ok");
+    if (q.get("deleted")) alertBox(form, "Your account and watchlist have been deleted.", "ok");
+    if (/add=/.test(next())) alertBox(form, "Sign in or create a free account to save companies to your watchlist.", "ok");
     if (await getSession()) { location.replace(next()); return; }
     form.addEventListener("submit", async function (e) {
       e.preventDefault(); alertBox(form, "");
@@ -245,7 +224,7 @@
 
   async function signup() {
     var form = $("#signup-form"), btn = $(".btn-main", form);
-    if (await getSession()) { location.replace("account.html"); return; }
+    if (await getSession()) { location.replace(next()); return; }
     form.addEventListener("submit", async function (e) {
       e.preventDefault(); alertBox(form, "");
       if (!validate(form)) return;
@@ -254,7 +233,7 @@
       try {
         var r = await client().auth.signUp({
           email: email, password: $("#password").value,
-          options: { data: { full_name: $("#name").value.trim() }, emailRedirectTo: ORIGIN + "/account.html" }
+          options: { data: { full_name: $("#name").value.trim() }, emailRedirectTo: ORIGIN + "/" + next() }
         });
         if (r.error) throw r.error;
         if (r.data.session) { location.assign("account.html"); return; }
@@ -310,33 +289,15 @@
     });
   }
 
-  async function account() {
-    var c = client(), q = new URLSearchParams(location.search), err = urlError(), hadCode = q.has("code") || q.has("token_hash");
-    if (q.get("token_hash")) { try { await c.auth.verifyOtp({ token_hash: q.get("token_hash"), type: q.get("type") || "email" }); } catch (e) {} }
-    var s = await getSession();
-    cleanUrl();
-    if (!s) {
-      // Email links confirm the address on Supabase's side even when opened in another browser, so send people to sign in.
-      if (hadCode && !err) location.replace("login.html?confirmed=1");
-      else location.replace("login.html?next=account.html");
-      return;
-    }
-    var u = s.user, m = u.user_metadata || {};
-    $("[data-name]").textContent = m.full_name || m.name || "Not given";
-    $("[data-email]").textContent = u.email || "";
-    $("[data-since]").textContent = new Date(u.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-    if (hadCode) { var a = $("#acct .alert"); a.textContent = "Your email is confirmed. Welcome aboard."; a.hidden = false; }
-    $("#acct-wait").hidden = true; $("#acct").hidden = false;
-    var out = $("#signout");
-    out.addEventListener("click", async function () {
-      busy(out, true, "Signing out…");
-      await c.auth.signOut();
-      location.replace("login.html?signedout=1");
-    });
+  // ---------- start ----------
+  function carryNext() {
+    var n = new URLSearchParams(location.search).get("next");
+    if (!n || next() !== n) return;
+    $$('a[href="signup.html"], a[href="login.html"]').forEach(function (a) { a.href = a.getAttribute("href") + "?next=" + encodeURIComponent(n); });
   }
 
-  // ---------- start ----------
   function start() {
+    carryNext();
     wirePasswords(); wireMascot();
     $$("form.auth-form").forEach(wireValidation);
     if (!client()) {
@@ -346,7 +307,7 @@
       return;
     }
     wireGoogle();
-    var run = { login: login, signup: signup, "forgot-password": forgot, "reset-password": reset, account: account }[page];
+    var run = { login: login, signup: signup, "forgot-password": forgot, "reset-password": reset }[page];
     if (run) run().catch(function () {
       var w = $(".config-warn"); if (w) { w.textContent = "We couldn’t reach the sign-in service. Check your connection and refresh."; w.hidden = false; }
     });
