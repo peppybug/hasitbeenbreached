@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-07",
+      "tag": "New",
+      "title": "Optional accounts",
+      "items": [
+        "You can now create an account, sign in and reset your password. Searching still works the same without one.",
+        "The privacy policy explains what an account stores and how to have it deleted."
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "tag": "Database",
       "title": "500 companies",
       "items": [
