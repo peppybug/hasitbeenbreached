@@ -9,7 +9,14 @@ const REPLY_TO = "contact@hasitbeenbreached.com";
 const MAX_COMPANIES_PER_RUN = 40; // more than this at once is more likely a data mistake than real news
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
-const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// Newer projects provide secret keys as SUPABASE_SECRET_KEYS (JSON); older ones as SUPABASE_SERVICE_ROLE_KEY.
+function secretKey() {
+  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); const v = k.default || Object.values(k)[0]; if (v) return String(v); } catch (_) { /* fall through */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+}
+const SB_KEY = secretKey();
+// New-style sb_secret_ keys go in the apikey header only; old JWT keys also go in Authorization.
+const AUTH: Record<string, string> = SB_KEY.startsWith("sb_") ? { apikey: SB_KEY } : { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY };
 const RESEND = Deno.env.get("RESEND_API_KEY") || "";
 const SELF = SB_URL + "/functions/v1/breach-alerts";
 
@@ -20,7 +27,7 @@ type Row = { company_slug: string; breach_count: number; keys: string[] };
 async function db(path: string, init: RequestInit = {}) {
   const r = await fetch(SB_URL + "/rest/v1/" + path, {
     ...init,
-    headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", ...(init.headers || {}) },
+    headers: { ...AUTH, "Content-Type": "application/json", ...(init.headers || {}) },
   });
   if (!r.ok) throw new Error("database " + path.split("?")[0] + ": " + r.status + " " + (await r.text()));
   const t = await r.text();
