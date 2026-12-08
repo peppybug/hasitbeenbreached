@@ -4,24 +4,14 @@
     {
       "date": "2026-12-07",
       "tag": "New",
-      "title": "Breach alerts by email",
-      "items": [
-        "If you have an account, we now email you when a new breach is added for a company on your watchlist.",
-        "Each alert says what happened, how many people were affected, what data was exposed and what to do next.",
-        "Turn alerts off with the switch on your account page, or with the link at the bottom of every alert.",
-        "The privacy policy now covers breach alerts and Resend, the service that delivers our emails."
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "tag": "New",
       "title": "Your account and watchlist",
       "items": [
         "There’s now a Sign in link at the top of every page. When you’re signed in it shows your account instead.",
         "Your account page has a watchlist: save the companies you use and see at a glance which have breaches on record, the most recent one and whether high-risk data such as passwords or card details was exposed.",
         "Company pages have a Save to watchlist button.",
         "In Settings you can change your name and password, sign out on every device, or delete your account and everything stored with it.",
-        "The privacy policy now covers the watchlist."
+        "The privacy policy now covers the watchlist.",
+        "Sign-in emails, such as confirming your address, are now delivered by Resend. The privacy policy lists it."
       ]
     },
     {
