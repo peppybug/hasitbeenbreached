@@ -2,6 +2,17 @@
   "_help": "Newest first. tag is one of: Database, New, Improved, Fixed. Run python3 tools/build_pages.py after editing.",
   "entries": [
     {
+      "date": "2026-12-08",
+      "tag": "New",
+      "title": "Breach alerts by email",
+      "items": [
+        "If you have an account, we now email you when a new breach is added for a company on your watchlist.",
+        "Each alert says what happened, how many people were affected, what data was exposed and what to do next.",
+        "Turn alerts off with the switch on your account page, or with the link at the bottom of every alert.",
+        "The privacy policy now covers breach alerts and Resend, the service that delivers our emails."
+      ]
+    },
+    {
       "date": "2026-12-07",
       "tag": "New",
       "title": "Your account and watchlist",
